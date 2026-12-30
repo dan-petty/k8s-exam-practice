@@ -1,0 +1,11 @@
+id: cka-13
+title: Make a StorageClass and reuse a released volume
+exam: cka
+topic: Storage
+goal: Set how volumes are made, and bring a released volume back with its data
+points: 10
+minutes: 11
+clusters: [cka]
+addons: []
+ready: []
+uses_labs: []

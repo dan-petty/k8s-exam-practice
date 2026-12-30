@@ -1,0 +1,11 @@
+id: cks-08
+title: Apply a seccomp profile
+exam: cks
+topic: System hardening
+goal: Limit the system calls of a container with a seccomp profile
+points: 5
+minutes: 5
+clusters: [cks]
+addons: []
+ready: []
+uses_labs: []

@@ -1,0 +1,11 @@
+id: ckad-05
+title: Run a canary
+exam: ckad
+topic: Application deployment
+goal: Send a fifth of the traffic to a new version
+points: 6
+minutes: 6
+clusters: [ckad]
+addons: []
+ready: [shop]
+uses_labs: []

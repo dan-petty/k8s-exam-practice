@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: lister, namespace: robots}
+spec:
+  selector: {matchLabels: {app: lister}}
+  template:
+    metadata: {labels: {app: lister}}
+    spec:
+      containers:
+      - name: lister
+        image: nginx:1.28-alpine
+        command: [sh, -c]
+        args:
+        - |
+          D=/var/run/secrets/kubernetes.io/serviceaccount
+          while true; do
+            curl -s --cacert $D/ca.crt -H "Authorization: Bearer $(cat $D/token)" https://kubernetes.default.svc/api/v1/namespaces/robots/configmaps | grep -E '"message"|"kind": "ConfigMapList"'
+            sleep 3
+          done

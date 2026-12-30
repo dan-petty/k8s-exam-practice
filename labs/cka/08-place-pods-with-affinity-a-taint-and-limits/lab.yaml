@@ -1,0 +1,11 @@
+id: cka-08
+title: Place Pods with affinity, a taint and limits
+exam: cka
+topic: Workloads and scheduling
+goal: Send Pods to the right node with a label, node affinity, a taint and a toleration
+points: 5
+minutes: 6
+clusters: [cka]
+addons: []
+ready: []
+uses_labs: []

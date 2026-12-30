@@ -1,0 +1,177 @@
+---
+# Step 1: the preconditions.
+- name: Read the state of KVM
+  ansible.builtin.stat:
+    path: /sys/class/misc/kvm
+  register: lab_vm_kvm
+  check_mode: false
+
+- name: Check the architecture, KVM and the SSH address
+  ansible.builtin.assert:
+    that:
+      - ansible_facts.architecture == 'x86_64'
+      - lab_vm_accelerator != 'kvm' or lab_vm_kvm.stat.exists
+      - lab_vm_ssh_address is match('127\\.')
+      - lab_vm_ssh_address != '127.0.0.1'
+    fail_msg: >-
+      {{ inventory_hostname }} can't run the virtual machine. It needs an x86_64 CPU with virtualization on in the
+      firmware (KVM), and lab_vm_ssh_address must be a loopback address other than 127.0.0.1.
+    quiet: true
+
+# systemd removes this folder when the unit stops.
+- name: Read if the virtual machine runs
+  ansible.builtin.stat:
+    path: /sys/fs/cgroup/system.slice/exam-lab.service
+  register: lab_vm_running
+  check_mode: false
+
+- name: Read the free memory
+  ansible.builtin.command:
+    cmd: awk '/^MemAvailable:/ { print int($2 / 1024) }' /proc/meminfo
+  register: lab_vm_free_memory
+  changed_when: false
+  check_mode: false
+
+- name: Check that the host has the memory to spare
+  ansible.builtin.assert:
+    that: lab_vm_free_memory.stdout | int >= lab_vm_memory_mb + 1024
+    fail_msg: >-
+      {{ inventory_hostname }} has {{ lab_vm_free_memory.stdout }} MiB of free memory, and the virtual machine can use
+      {{ lab_vm_memory_mb + 1024 }} MiB. Choose another host, or a smaller lab_vm_memory_mb.
+    quiet: true
+  when: not lab_vm_running.stat.exists
+
+# Step 2: the packages and an account with no rights on the host.
+- name: Install QEMU and the tool that writes the cloud-init disk
+  ansible.builtin.apt:
+    name:
+      - cloud-image-utils
+      - openssh-client
+      - qemu-system-x86
+      - qemu-utils
+    state: present
+    install_recommends: false
+    update_cache: true
+    cache_valid_time: 3600
+
+- name: Add the account that runs the virtual machine
+  ansible.builtin.user:
+    name: exam-lab
+    system: true
+    shell: /usr/sbin/nologin
+    home: "{{ lab_vm_directory }}"
+    create_home: false
+
+- name: Add the folder of the virtual machine
+  ansible.builtin.file:
+    path: "{{ lab_vm_directory }}"
+    state: directory
+    owner: exam-lab
+    group: exam-lab
+    mode: "0750"
+
+# Step 3: the disk. It is a layer on the cloud image, so the role never downloads a new image under a
+# disk that exists: that would break the disk.
+- name: Read the state of the disk
+  ansible.builtin.stat:
+    path: "{{ lab_vm_directory }}/disk.qcow2"
+  register: lab_vm_disk
+  check_mode: false
+
+- name: Download the cloud image
+  ansible.builtin.get_url:
+    url: "{{ lab_vm_image_url }}"
+    dest: "{{ lab_vm_directory }}/image.qcow2"
+    checksum: "{{ lab_vm_image_checksum }}"
+    owner: root
+    group: exam-lab
+    mode: "0640"
+    timeout: 60
+  when: not lab_vm_disk.stat.exists
+
+- name: Make the disk
+  ansible.builtin.command:
+    cmd: >-
+      qemu-img create -q -f qcow2 -F qcow2 -b {{ lab_vm_directory }}/image.qcow2
+      {{ lab_vm_directory }}/disk.qcow2 {{ lab_vm_disk_gb }}G
+    creates: "{{ lab_vm_directory }}/disk.qcow2"
+
+- name: Give the disk to the account
+  ansible.builtin.file:
+    path: "{{ lab_vm_directory }}/disk.qcow2"
+    owner: exam-lab
+    group: exam-lab
+    mode: "0600"
+  when: lab_vm_disk.stat.exists or not ansible_check_mode
+
+# Step 4: the SSH key, which never leaves the host, and the settings of the first start.
+- name: Make the SSH key of the virtual machine
+  ansible.builtin.command:
+    cmd: ssh-keygen -q -t ed25519 -N '' -C exam-lab -f {{ lab_vm_directory }}/id_ed25519
+    creates: "{{ lab_vm_directory }}/id_ed25519"
+
+- name: Read the public key
+  ansible.builtin.slurp:
+    src: "{{ lab_vm_directory }}/id_ed25519.pub"
+  register: lab_vm_public_key
+  when: lab_vm_disk.stat.exists or not ansible_check_mode
+
+- name: Write the files of the virtual machine
+  ansible.builtin.template:
+    src: "{{ item }}.j2"
+    dest: "{{ lab_vm_directory }}/{{ item }}"
+    owner: root
+    group: exam-lab
+    mode: "0640"
+  loop:
+    - resolv.conf
+    - user-data
+  when: lab_vm_public_key is not skipped
+
+- name: Write the cloud-init disk
+  ansible.builtin.command:
+    cmd: cloud-localds {{ lab_vm_directory }}/seed.img {{ lab_vm_directory }}/user-data
+    creates: "{{ lab_vm_directory }}/seed.img"
+
+- name: Give the cloud-init disk to the account
+  ansible.builtin.file:
+    path: "{{ lab_vm_directory }}/seed.img"
+    owner: root
+    group: exam-lab
+    mode: "0640"
+  when: lab_vm_disk.stat.exists or not ansible_check_mode
+
+# Step 5: the unit and the command `exam-lab`.
+- name: Write the systemd unit
+  ansible.builtin.template:
+    src: exam-lab.service.j2
+    dest: /etc/systemd/system/exam-lab.service
+    owner: root
+    group: root
+    mode: "0644"
+  register: lab_vm_unit
+
+- name: Write the command exam-lab
+  ansible.builtin.template:
+    src: exam-lab.j2
+    dest: /usr/local/sbin/exam-lab
+    owner: root
+    group: root
+    mode: "0755"
+
+# The unit isn't enabled, so the virtual machine doesn't come back by itself after a reboot of the host.
+- name: Start the virtual machine
+  ansible.builtin.systemd_service:
+    name: exam-lab.service
+    state: "{{ 'restarted' if lab_vm_unit is changed else 'started' }}"
+    daemon_reload: true
+  when: not (ansible_check_mode and lab_vm_unit is changed)
+
+- name: Wait until the virtual machine is ready
+  ansible.builtin.command:
+    cmd: /usr/local/sbin/exam-lab test -e /var/lib/exam-lab-ready
+  register: lab_vm_ready
+  until: lab_vm_ready.rc == 0
+  retries: "{{ (lab_vm_ready_timeout / 10) | int }}"
+  delay: 10
+  changed_when: false

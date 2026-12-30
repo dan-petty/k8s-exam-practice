@@ -1,0 +1,11 @@
+id: cka-12
+title: Add a name to CoreDNS
+exam: cka
+topic: Services and networking
+goal: Teach the cluster's DNS a name and keep every other name working
+points: 5
+minutes: 6
+clusters: [cka]
+addons: []
+ready: []
+uses_labs: [10]

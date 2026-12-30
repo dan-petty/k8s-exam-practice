@@ -1,0 +1,11 @@
+id: ckad-06
+title: Recover a stuck rollout
+exam: ckad
+topic: Application deployment
+goal: Find the last version that worked and go back to it
+points: 4
+minutes: 4
+clusters: [ckad]
+addons: []
+ready: []
+uses_labs: []

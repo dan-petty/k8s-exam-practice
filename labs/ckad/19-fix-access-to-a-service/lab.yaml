@@ -1,0 +1,11 @@
+id: ckad-19
+title: Fix access to a Service
+exam: ckad
+topic: Services and networking
+goal: Trace a broken Service through its port name and a wrong probe
+points: 6
+minutes: 5
+clusters: [ckad]
+addons: []
+ready: []
+uses_labs: []

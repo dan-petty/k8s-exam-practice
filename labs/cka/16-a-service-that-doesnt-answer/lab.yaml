@@ -1,0 +1,11 @@
+id: cka-16
+title: A Service that doesn't answer
+exam: cka
+topic: Troubleshooting
+goal: Follow a request from a Service's selector to the Pod's port
+points: 6
+minutes: 6
+clusters: [cka]
+addons: []
+ready: [orders]
+uses_labs: []

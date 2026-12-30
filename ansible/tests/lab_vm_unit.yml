@@ -1,0 +1,41 @@
+---
+# Renders the files of the role with its defaults and checks what keeps the virtual machine apart from
+# the host. It runs on the controller and changes no host.
+- name: Files of the role lab_vm
+  hosts: exam_lab
+  connection: local
+  gather_facts: false
+  vars:
+    lab_vm_public_key:
+      content: "{{ 'ssh-ed25519 AAAAexample exam-lab' | b64encode }}"
+    role_folder: "{{ playbook_dir }}/../roles/lab_vm"
+  tasks:
+    - name: Load the defaults of the role
+      ansible.builtin.include_vars:
+        file: "{{ role_folder }}/defaults/main.yml"
+
+    - name: Render the files
+      ansible.builtin.set_fact:
+        unit: "{{ lookup('ansible.builtin.template', role_folder ~ '/templates/exam-lab.service.j2') }}"
+        user_data: "{{ lookup('ansible.builtin.template', role_folder ~ '/templates/user-data.j2') }}"
+
+    - name: Check the firewall, the memory limit and the account of the unit
+      ansible.builtin.assert:
+        that:
+          - unit is search('(?m)^User=exam-lab$')
+          - unit is search('(?m)^MemoryMax=11264M$')
+          - unit is search('(?m)^IPAddressAllow=127\.0\.0\.2$')
+          - unit is search('(?m)^IPAddressDeny=localhost link-local multicast 10\.0\.0\.0/8 .*192\.168\.0\.0/16')
+          - unit is search('hostfwd=tcp:127\.0\.0\.2:2222-:22')
+          - unit is not search('(?<![0-9])0\.0\.0\.0')
+        quiet: true
+
+    - name: Check the first start
+      ansible.builtin.assert:
+        that:
+          - user_data is match('#cloud-config\n')
+          - (user_data | from_yaml).users | length == 1
+          - (user_data | from_yaml).users[0].ssh_authorized_keys == ['ssh-ed25519 AAAAexample exam-lab']
+          - "'docker.io' in (user_data | from_yaml).packages"
+          - (user_data | from_yaml).write_files[2].content is search('--branch v[0-9.]+ https://github.com/')
+        quiet: true

@@ -1,0 +1,11 @@
+id: cks-07
+title: Close the API server
+exam: cks
+topic: Cluster hardening
+goal: Turn authorization back on in the API server
+points: 5
+minutes: 7
+clusters: [cks]
+addons: []
+ready: []
+uses_labs: []

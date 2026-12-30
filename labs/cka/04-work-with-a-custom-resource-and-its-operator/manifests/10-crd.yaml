@@ -1,0 +1,26 @@
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata: {name: backupplans.ops.lab.example}
+spec:
+  group: ops.lab.example
+  scope: Namespaced
+  names: {plural: backupplans, singular: backupplan, kind: BackupPlan, shortNames: [bp]}
+  versions:
+  - name: v1
+    served: true
+    storage: true
+    schema:
+      openAPIV3Schema:
+        type: object
+        required: [spec]
+        properties:
+          spec:
+            type: object
+            required: [schedule, target]
+            properties:
+              schedule: {type: string, description: "Cron line for the backup, in UTC."}
+              target: {type: string, enum: [etcd, volumes, all], description: "What the plan backs up."}
+              retention:
+                type: object
+                properties:
+                  keepLast: {type: integer, minimum: 1, maximum: 30, description: "How many finished backups to keep. The operator deletes older ones."}

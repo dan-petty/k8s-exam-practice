@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: app, namespace: broken}
+data: {db.host: "db.internal", mode: "live"}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: importer, namespace: broken}
+spec:
+  selector: {matchLabels: {app: importer}}
+  template:
+    metadata: {labels: {app: importer}}
+    spec:
+      containers:
+      - name: importer
+        image: busybox:1.37
+        command: [sh, -c]
+        args: ['if [ -z "$DB_HOST" ]; then echo "FATAL: DB_HOST is empty"; exit 3; fi; echo "connected to $DB_HOST"; touch /tmp/ready; sleep 86400']
+        env:
+        - name: DB_HOST
+          valueFrom: {configMapKeyRef: {name: app, key: db_host, optional: true}}
+        readinessProbe: {exec: {command: [cat, /tmp/redy]}, periodSeconds: 2}

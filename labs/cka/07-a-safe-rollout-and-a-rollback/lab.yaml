@@ -1,0 +1,11 @@
+id: cka-07
+title: A safe rollout and a rollback
+exam: cka
+topic: Workloads and scheduling
+goal: Roll out a change without losing capacity, and go back when it fails
+points: 5
+minutes: 5
+clusters: [cka]
+addons: []
+ready: [shop]
+uses_labs: []

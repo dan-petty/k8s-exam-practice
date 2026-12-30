@@ -1,0 +1,11 @@
+id: cks-18
+title: Turn on audit logging
+exam: cks
+topic: Monitoring, logging and runtime security
+goal: Log who changes what in the API server, and nothing else
+points: 7
+minutes: 8
+clusters: [cks]
+addons: []
+ready: []
+uses_labs: [1, 10, 11]

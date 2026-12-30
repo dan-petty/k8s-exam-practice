@@ -1,0 +1,3 @@
+# The command `lab` loads the files of each lab, so a name that one file sets is used in another.
+# shellcheck reads one file at a time and reports these names as unused or unassigned.
+disable=SC2034,SC2153,SC2154

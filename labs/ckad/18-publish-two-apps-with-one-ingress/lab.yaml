@@ -1,0 +1,11 @@
+id: ckad-18
+title: Publish two apps with one Ingress
+exam: ckad
+topic: Services and networking
+goal: Send two paths of one host to two apps
+points: 8
+minutes: 8
+clusters: [ckad]
+addons: [traefik]
+ready: [traefik, store]
+uses_labs: []

@@ -1,0 +1,11 @@
+id: cka-17
+title: Logs and resource use
+exam: cka
+topic: Troubleshooting
+goal: Get logs out of a file with a sidecar, and find the busiest Pod
+points: 7
+minutes: 6
+clusters: [cka]
+addons: [metrics-server]
+ready: [logs]
+uses_labs: []

@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: cart, namespace: store}
+data:
+  default.conf: |
+    server { listen 8080; location / { return 200 "cart $uri\n"; } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: cart, namespace: store}
+spec:
+  selector: {matchLabels: {app: cart}}
+  template:
+    metadata: {labels: {app: cart}}
+    spec:
+      containers: [{name: web, image: "nginx:1.28-alpine", volumeMounts: [{name: c, mountPath: /etc/nginx/conf.d}]}]
+      volumes: [{name: c, configMap: {name: cart}}]
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: catalog, namespace: store}
+data:
+  default.conf: |
+    server { listen 8080; location / { return 200 "catalog $uri\n"; } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: catalog, namespace: store}
+spec:
+  selector: {matchLabels: {app: catalog}}
+  template:
+    metadata: {labels: {app: catalog}}
+    spec:
+      containers: [{name: web, image: "nginx:1.28-alpine", volumeMounts: [{name: c, mountPath: /etc/nginx/conf.d}]}]
+      volumes: [{name: c, configMap: {name: catalog}}]

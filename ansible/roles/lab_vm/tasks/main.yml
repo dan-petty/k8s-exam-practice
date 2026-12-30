@@ -1,0 +1,3 @@
+---
+- name: Make the virtual machine or remove it
+  ansible.builtin.include_tasks: "{{ lab_vm_state }}.yml"

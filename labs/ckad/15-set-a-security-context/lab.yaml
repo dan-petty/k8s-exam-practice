@@ -1,0 +1,11 @@
+id: ckad-15
+title: Set a security context
+exam: ckad
+topic: Application environment, configuration and security
+goal: Run a container as a normal user with almost no privileges
+points: 4
+minutes: 4
+clusters: [ckad]
+addons: []
+ready: []
+uses_labs: []

@@ -1,0 +1,11 @@
+id: ckad-12
+title: Feed an app from a ConfigMap and a Secret
+exam: ckad
+topic: Application environment, configuration and security
+goal: Pass settings as environment variables and a Secret as a file
+points: 6
+minutes: 6
+clusters: [ckad]
+addons: []
+ready: []
+uses_labs: []

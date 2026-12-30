@@ -1,0 +1,11 @@
+id: cks-20
+title: Make a container immutable
+exam: cks
+topic: Monitoring, logging and runtime security
+goal: Run a container that can't change its own files
+points: 5
+minutes: 4
+clusters: [cks]
+addons: []
+ready: [runtime]
+uses_labs: []

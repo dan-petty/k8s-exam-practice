@@ -1,0 +1,11 @@
+id: cka-05
+title: Upgrade a control plane with kubeadm
+exam: cka
+topic: Cluster architecture
+goal: Upgrade a control plane in the right order, with kubeadm first and the kubelet last
+points: 6
+minutes: 10
+clusters: [cka, cka-up]
+addons: []
+ready: []
+uses_labs: []

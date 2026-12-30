@@ -1,0 +1,11 @@
+id: ckad-17
+title: Open a path through NetworkPolicies
+exam: ckad
+topic: Services and networking
+goal: Open a path through policies by changing labels only
+points: 6
+minutes: 6
+clusters: [ckad]
+addons: []
+ready: []
+uses_labs: []

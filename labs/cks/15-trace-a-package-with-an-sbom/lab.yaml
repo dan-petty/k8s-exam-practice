@@ -1,0 +1,11 @@
+id: cks-15
+title: Trace a package with an SBOM
+exam: cks
+topic: Supply chain security
+goal: List what is in an image, and find which images hold a package
+points: 5
+minutes: 6
+clusters: [cks]
+addons: []
+ready: []
+uses_labs: []

@@ -1,0 +1,11 @@
+id: cka-14
+title: Bring a node back
+exam: cka
+topic: Troubleshooting
+goal: Find out why a kubelet stopped, and repair the node
+points: 8
+minutes: 7
+clusters: [cka]
+addons: []
+ready: []
+uses_labs: []

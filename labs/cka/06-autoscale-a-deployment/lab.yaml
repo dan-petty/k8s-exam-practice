@@ -1,0 +1,11 @@
+id: cka-06
+title: Autoscale a Deployment
+exam: cka
+topic: Workloads and scheduling
+goal: Scale a Deployment on CPU use, which needs a CPU request to measure against
+points: 5
+minutes: 5
+clusters: [cka]
+addons: [metrics-server]
+ready: [web]
+uses_labs: []

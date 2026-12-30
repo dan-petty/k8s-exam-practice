@@ -1,0 +1,11 @@
+id: cks-13
+title: Require mutual TLS between Pods
+exam: cks
+topic: Minimize microservice vulnerabilities
+goal: Accept only mutual TLS between Pods in a mesh
+points: 5
+minutes: 5
+clusters: [cks]
+addons: [istio]
+ready: [istio-system, mesh]
+uses_labs: []

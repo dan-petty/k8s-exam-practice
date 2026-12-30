@@ -1,0 +1,31 @@
+---
+- name: Read the state of the unit
+  ansible.builtin.stat:
+    path: /etc/systemd/system/exam-lab.service
+  register: lab_vm_unit_file
+  check_mode: false
+
+- name: Stop the virtual machine
+  ansible.builtin.systemd_service:
+    name: exam-lab.service
+    state: stopped
+  when: lab_vm_unit_file.stat.exists
+
+- name: Delete the disk, the image, the key, the unit and the command
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  loop:
+    - "{{ lab_vm_directory }}"
+    - /etc/systemd/system/exam-lab.service
+    - /usr/local/sbin/exam-lab
+
+- name: Forget the unit
+  ansible.builtin.systemd_service:
+    daemon_reload: true
+  when: lab_vm_unit_file.stat.exists
+
+- name: Remove the account
+  ansible.builtin.user:
+    name: exam-lab
+    state: absent

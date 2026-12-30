@@ -1,0 +1,11 @@
+id: cks-11
+title: Encrypt Secrets in etcd
+exam: cks
+topic: Minimize microservice vulnerabilities
+goal: Encrypt Secrets in etcd, the old ones too
+points: 6
+minutes: 9
+clusters: [cks]
+addons: []
+ready: []
+uses_labs: []

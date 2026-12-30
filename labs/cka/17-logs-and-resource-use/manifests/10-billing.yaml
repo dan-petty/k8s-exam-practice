@@ -1,0 +1,13 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: billing, namespace: logs}
+spec:
+  selector: {matchLabels: {app: billing}}
+  template:
+    metadata: {labels: {app: billing}}
+    spec:
+      containers:
+      - name: app
+        image: busybox:1.37
+        command: [sh, -c]
+        args: ["mkdir -p /var/log/app; i=0; while true; do i=$((i+1)); if [ $((i % 7)) -eq 0 ]; then l=ERROR; else l=INFO; fi; echo \"$l invoice $i\" >> /var/log/app/billing.log; sleep 1; done"]

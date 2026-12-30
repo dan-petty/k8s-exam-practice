@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: cachebox
+  name: cachebox
+  namespace: runtime
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cachebox
+  template:
+    metadata:
+      labels:
+        app: cachebox
+    spec:
+      containers:
+      - image: nginx:1.28-alpine
+        name: nginx

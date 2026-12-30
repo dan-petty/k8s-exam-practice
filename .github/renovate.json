@@ -1,0 +1,22 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Renovate opens the dependency update pull requests with the shared preset of dan-petty/github-workflows. It leaves the labs alone: their tasks and answers name exact versions, so a person moves them together and runs tests/run-answers.sh.",
+  "extends": [
+    "github>dan-petty/github-workflows//renovate/base"
+  ],
+  "ignorePaths": [
+    "labs/**"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The tool versions of tools/install-tools.sh, each with a comment that names its source.",
+      "managerFilePatterns": [
+        "/^tools/install-tools\\.sh$/"
+      ],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n[A-Z]+_VERSION=(?<currentValue>\\S+)"
+      ]
+    }
+  ]
+}

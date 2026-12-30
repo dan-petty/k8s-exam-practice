@@ -1,0 +1,89 @@
+name: CI
+
+# The checks of this repository, on each pull request, each push to main and each manual run. The
+# common checks call the reusable workflows of dan-petty/github-workflows at the commit of a release
+# tag, which run in the devtools image. The workflow Labs runs the labs themselves.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions: {}
+
+# A new run of a pull request cancels the older run of that pull request. Each other run completes.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  changes:
+    name: Changes
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: dan-petty/github-workflows/.github/workflows/changes.yml@3fa57aaf395fa51841d4d974c0136a0037c974ba # v0.29.0
+    with:
+      filters: |
+        ansible:
+          - .github/workflows/ci.yml
+          - ansible/**
+          - tests/test-ansible-collection.sh
+
+  ansible:
+    name: Ansible
+    needs: changes
+    if: >-
+      !cancelled() && fromJSON(needs.changes.outputs.changes).ansible
+    permissions:
+      contents: read
+    uses: dan-petty/github-workflows/.github/workflows/ansible.yml@3fa57aaf395fa51841d4d974c0136a0037c974ba # v0.29.0
+    with:
+      lint-directory: ansible
+      collection-directory: ansible
+      test-script: tests/test-ansible-collection.sh
+
+  workflows:
+    name: Workflows
+    permissions:
+      contents: read
+    uses: dan-petty/github-workflows/.github/workflows/lint.yml@3fa57aaf395fa51841d4d974c0136a0037c974ba # v0.29.0
+
+  # The tests that need no cluster.
+  repository-checks:
+    name: Repository checks
+    permissions:
+      contents: read
+    # yamllint disable-line rule:line-length
+    uses: dan-petty/github-workflows/.github/workflows/k8s-validate.yml@3fa57aaf395fa51841d4d974c0136a0037c974ba # v0.29.0
+    with:
+      check-targets: |
+        tests/test-labs.sh 2
+      timeout-minutes: 10
+
+  # The one check of this workflow that the ruleset main requires. It always reports, and it fails when
+  # a needed job failed or was cancelled. A skipped job passes. Add each new check job to needs.
+  gate:
+    name: CI gate
+    needs:
+      - changes
+      - ansible
+      - workflows
+      - repository-checks
+    if: always()
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions: {}
+
+    steps:
+      - name: Report the result of each check job
+        timeout-minutes: 2
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<<"$NEEDS"
+          if jq -e 'any(.[]; .result == "failure" or .result == "cancelled")' <<<"$NEEDS" >/dev/null; then
+            echo "::error::A check job failed or was cancelled."
+            exit 1
+          fi

@@ -1,0 +1,11 @@
+id: cka-03
+title: A Kustomize overlay
+exam: cka
+topic: Cluster architecture
+goal: Change a base with a Kustomize overlay and leave the base alone
+points: 4
+minutes: 5
+clusters: [cka]
+addons: []
+ready: []
+uses_labs: []

@@ -1,0 +1,11 @@
+id: cks-12
+title: Run a workload in another runtime
+exam: cks
+topic: Minimize microservice vulnerabilities
+goal: Run a workload with another container runtime
+points: 4
+minutes: 4
+clusters: [cks]
+addons: []
+ready: [sandbox]
+uses_labs: []

@@ -1,0 +1,11 @@
+id: ckad-08
+title: Configure an app with Kustomize
+exam: ckad
+topic: Application deployment
+goal: Generate config with Kustomize so that a change restarts the Pods
+points: 5
+minutes: 6
+clusters: [ckad]
+addons: []
+ready: []
+uses_labs: []

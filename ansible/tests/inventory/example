@@ -1,0 +1,4 @@
+# The example inventory of tests/test-ansible-collection.sh. The name is under example.com and the
+# address is an RFC 5737 address, so no test reaches a host.
+[exam_lab]
+lab-host-1.example.com ansible_host=192.0.2.10

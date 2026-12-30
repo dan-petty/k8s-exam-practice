@@ -1,0 +1,11 @@
+id: cka-04
+title: Work with a custom resource and its operator
+exam: cka
+topic: Cluster architecture
+goal: Read a custom resource's schema and let its operator watch it
+points: 4
+minutes: 5
+clusters: [cka]
+addons: []
+ready: []
+uses_labs: []

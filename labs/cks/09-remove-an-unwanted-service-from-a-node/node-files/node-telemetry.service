@@ -1,0 +1,7 @@
+[Unit]
+Description=Node telemetry
+[Service]
+ExecStart=@/opt/telemetry/teld busybox httpd -f -p 6667 -h /opt/telemetry
+Restart=always
+[Install]
+WantedBy=multi-user.target

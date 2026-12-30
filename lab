@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Practice labs for Kubernetes administrators, developers and security specialists. ./lab help
+set -uo pipefail
+if [ "${BASH_VERSINFO[0]}" -lt 5 ]; then echo "This needs bash 5 or newer. On a Mac: brew install bash" >&2; exit 1; fi
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+. "$ROOT/lib/common.sh"
+. "$ROOT/lib/cluster.sh"
+. "$ROOT/lib/check.sh"
+
+usage() {
+  cat <<'U'
+Usage: ./lab COMMAND EXAM [LAB NUMBER...]      EXAM is cka, cks or ckad
+
+  list   [cka]        the labs, with their points and minutes
+  up     cka          build the clusters and plant the start state of the whole set
+  up     cka 14       the same for one lab, or for a few
+  task   cka [14]     read the tasks
+  check  cka [14]     score your work
+  answer cka 14       read one way to solve a lab
+  down   cka          delete the clusters and the files of the set
+
+Practice in a terminal that uses the kubeconfig of the labs:
+  export KUBECONFIG=~/exam-lab/kubeconfig
+U
+}
+
+cmd=${1:-help}
+exam=${2:-}
+if [ $# -ge 2 ]; then shift 2; else shift $#; fi
+case "$cmd" in
+  help | -h | --help) usage; exit 0 ;;
+  list)
+    for e in ${exam:-cka cks ckad}; do
+      [ -f "$ROOT/labs/$e/exam.sh" ] || die "EXAM is cka, cks or ckad."
+      echo "$e"
+      for f in "$ROOT/labs/$e"/[0-9]*/lab.yaml; do
+        printf '  %2d  %-52s %3s points  %3s min\n' "$((10#$(basename "$(dirname "$f")" | cut -c1-2)))" "$(field "$f" title)" "$(field "$f" points)" "$(field "$f" minutes)"
+      done
+    done
+    exit 0 ;;
+esac
+case "$exam" in cka | cks | ckad) ;; *) usage >&2; exit 1 ;; esac
+
+# shellcheck source=/dev/null
+. "$ROOT/labs/$exam/exam.sh"
+# The names that the files of the labs use.
+LAB="$LAB_HOME/$exam"
+CTX="kind-$exam"
+CP="$exam-control-plane" WN="$exam-worker"
+
+CHOSEN=("$@")
+if [ $# -eq 0 ]; then
+  for d in "$ROOT/labs/$exam"/[0-9]*/; do d="$(basename "$d")"; CHOSEN+=("$((10#${d%%-*}))"); done
+fi
+for n in "${CHOSEN[@]}"; do
+  [[ $n =~ ^[0-9]+$ ]] || die "A lab number is a number, such as 14."
+  lab_dir "$exam" "$n" >/dev/null
+done
+
+case "$cmd" in
+  up)
+    up "$exam" "${CHOSEN[@]}"
+    echo
+    echo "Ready. In the terminal that you practice in, run:"
+    echo "  export KUBECONFIG=$LAB_HOME/kubeconfig"
+    if [ $# -eq 0 ]; then echo "The files for the tasks are in $LAB. Start your clock: $MINUTES minutes."; else echo "Read your task with: ./lab task $exam $*"; fi ;;
+  task) for n in "${CHOSEN[@]}"; do f="$(lab_dir "$exam" "$n")"; cat "$f/task.md"; echo; done ;;
+  answer)
+    [ $# -gt 0 ] || die "Name the lab: ./lab answer $exam 14"
+    for n in "$@"; do f="$(lab_dir "$exam" "$n")"; cat "$f/answer.md"; echo; done ;;
+  check) check "$exam" "${CHOSEN[@]}" ;;
+  down) down "$exam" ;;
+  *) usage >&2; exit 1 ;;
+esac

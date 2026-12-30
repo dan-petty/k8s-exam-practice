@@ -1,0 +1,11 @@
+id: cks-09
+title: Remove an unwanted service from a node
+exam: cks
+topic: System hardening
+goal: Find a hidden listener on a node and remove it for good
+points: 5
+minutes: 5
+clusters: [cks]
+addons: []
+ready: []
+uses_labs: []

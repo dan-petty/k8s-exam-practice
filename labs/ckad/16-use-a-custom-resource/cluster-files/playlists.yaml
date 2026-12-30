@@ -1,0 +1,9 @@
+apiVersion: media.lab.example/v1alpha1
+kind: Playlist
+metadata: {name: focus, namespace: crd}
+spec: {owner: ana, tracks: [{title: Rain, seconds: 300}]}
+---
+apiVersion: media.lab.example/v1alpha1
+kind: Playlist
+metadata: {name: morning, namespace: crd}
+spec: {owner: ben, shuffle: true, tracks: [{title: Birds}, {title: Kettle}]}

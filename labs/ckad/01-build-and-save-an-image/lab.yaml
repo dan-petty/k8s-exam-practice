@@ -1,0 +1,11 @@
+id: ckad-01
+title: Build and save an image
+exam: ckad
+topic: Application design and build
+goal: Fix a Dockerfile, use a build argument and save the image
+points: 5
+minutes: 5
+clusters: [ckad]
+addons: []
+ready: []
+uses_labs: []

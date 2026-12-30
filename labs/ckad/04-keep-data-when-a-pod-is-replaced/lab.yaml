@@ -1,0 +1,11 @@
+id: ckad-04
+title: Keep data when a Pod is replaced
+exam: ckad
+topic: Application design and build
+goal: Keep an app's data when its Pod is replaced
+points: 5
+minutes: 5
+clusters: [ckad]
+addons: []
+ready: [notes]
+uses_labs: []

@@ -1,0 +1,11 @@
+id: cka-10
+title: Lock a namespace down with NetworkPolicy
+exam: cka
+topic: Services and networking
+goal: Deny all incoming traffic, then open one path between two namespaces
+points: 5
+minutes: 6
+clusters: [cka]
+addons: []
+ready: [finance, frontend, ci]
+uses_labs: []

@@ -1,0 +1,15 @@
+#!/bin/sh
+# {{ ansible_managed }}
+# Runs a command in the virtual machine of the practice labs, or opens a shell in it. Run it as root:
+#   exam-lab                      a shell, in the folder of the labs
+#   exam-lab ./lab up cka 14      one command, in the same folder
+# The key of the virtual machine stays on this host. -b gives the connection the loopback address that the
+# firewall of the unit allows.
+set -eu
+tty=-T
+[ -t 0 ] && tty=-t
+if [ $# -eq 0 ]; then set -- bash -l; fi
+exec ssh "$tty" -q -i {{ lab_vm_directory }}/id_ed25519 -b {{ lab_vm_ssh_address }} -p {{ lab_vm_ssh_port }} \
+  -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=accept-new \
+  -o UserKnownHostsFile={{ lab_vm_directory }}/known_hosts \
+  lab@{{ lab_vm_ssh_address }} "cd k8s-exam-practice 2>/dev/null; export KUBECONFIG=\$HOME/exam-lab/kubeconfig; $*"

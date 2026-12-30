@@ -1,0 +1,11 @@
+id: cks-16
+title: Allow only a trusted registry
+exam: cks
+topic: Supply chain security
+goal: Refuse images from other registries with an admission policy
+points: 6
+minutes: 7
+clusters: [cks]
+addons: []
+ready: []
+uses_labs: [1]

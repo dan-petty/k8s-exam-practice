@@ -1,0 +1,11 @@
+id: cks-02
+title: Fix CIS benchmark findings
+exam: cks
+topic: Cluster setup
+goal: Close the kubelet's open door and turn profiling off
+points: 5
+minutes: 7
+clusters: [cks]
+addons: []
+ready: []
+uses_labs: []

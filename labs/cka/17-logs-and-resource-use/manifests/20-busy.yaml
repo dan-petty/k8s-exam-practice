@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Pod
+metadata: {name: worker-1, namespace: busy, labels: {app: worker}}
+spec:
+  containers:
+  - name: c
+    image: busybox:1.37
+    command: [sh, -c, "sleep 86400"]
+    resources: {limits: {cpu: 150m}}
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: worker-2, namespace: busy, labels: {app: worker}}
+spec:
+  containers:
+  - name: c
+    image: busybox:1.37
+    command: [sh, -c, "while true; do :; done"]
+    resources: {limits: {cpu: 150m}}
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: worker-3, namespace: busy, labels: {app: worker}}
+spec:
+  containers:
+  - name: c
+    image: busybox:1.37
+    command: [sh, -c, "sleep 86400"]
+    resources: {limits: {cpu: 150m}}

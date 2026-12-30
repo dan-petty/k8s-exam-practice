@@ -1,0 +1,11 @@
+id: ckad-16
+title: Use a custom resource
+exam: ckad
+topic: Application environment, configuration and security
+goal: Query and change custom resources with kubectl
+points: 5
+minutes: 5
+clusters: [ckad]
+addons: []
+ready: []
+uses_labs: []

@@ -1,0 +1,11 @@
+id: ckad-13
+title: Fit a Deployment into a quota
+exam: ckad
+topic: Application environment, configuration and security
+goal: Share out a namespace's quota between equal Pods
+points: 5
+minutes: 5
+clusters: [ckad]
+addons: []
+ready: []
+uses_labs: []

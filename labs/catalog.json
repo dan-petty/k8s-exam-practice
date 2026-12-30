@@ -1,0 +1,2322 @@
+{
+  "exams": [
+    {
+      "exam": "cka",
+      "audience": "administrators",
+      "labs": [
+        {
+          "id": "cka-01",
+          "title": "RBAC for a deploy bot",
+          "exam": "cka",
+          "topic": "Cluster architecture",
+          "goal": "Give a ServiceAccount rights in one namespace and read rights on nodes, and nothing more",
+          "points": 6,
+          "minutes": 5,
+          "clusters": [
+            "cka"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 1,
+          "folder": "labs/cka/01-rbac-for-a-deploy-bot",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "ci",
+              "namespace": null,
+              "file": "labs/cka/01-rbac-for-a-deploy-bot/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Namespace",
+              "name": "web",
+              "namespace": null,
+              "file": "labs/cka/01-rbac-for-a-deploy-bot/manifests/00-namespaces.yaml"
+            }
+          ],
+          "checks": [
+            "can create Deployments in ci",
+            "can patch Deployments in ci",
+            "can list Nodes",
+            "can't delete Deployments",
+            "can't create Deployments elsewhere",
+            "can't read Secrets"
+          ]
+        },
+        {
+          "id": "cka-02",
+          "title": "Install, upgrade and roll back with Helm",
+          "exam": "cka",
+          "topic": "Cluster architecture",
+          "goal": "Follow a Helm release through an install, an upgrade and a rollback",
+          "points": 5,
+          "minutes": 6,
+          "clusters": [
+            "cka"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 2,
+          "folder": "labs/cka/02-install-upgrade-and-roll-back-with-helm",
+          "objects": [],
+          "checks": [
+            "release is at revision 3",
+            "3 replicas",
+            "image is back to 1.28",
+            "history file"
+          ]
+        },
+        {
+          "id": "cka-03",
+          "title": "A Kustomize overlay",
+          "exam": "cka",
+          "topic": "Cluster architecture",
+          "goal": "Change a base with a Kustomize overlay and leave the base alone",
+          "points": 4,
+          "minutes": 5,
+          "clusters": [
+            "cka"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 3,
+          "folder": "labs/cka/03-a-kustomize-overlay",
+          "objects": [],
+          "checks": [
+            "3 replicas",
+            "image 1.29",
+            "base unchanged",
+            "overlay renders the Namespace"
+          ]
+        },
+        {
+          "id": "cka-04",
+          "title": "Work with a custom resource and its operator",
+          "exam": "cka",
+          "topic": "Cluster architecture",
+          "goal": "Read a custom resource's schema and let its operator watch it",
+          "points": 4,
+          "minutes": 5,
+          "clusters": [
+            "cka"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 4,
+          "folder": "labs/cka/04-work-with-a-custom-resource-and-its-operator",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "data",
+              "namespace": null,
+              "file": "labs/cka/04-work-with-a-custom-resource-and-its-operator/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "CustomResourceDefinition",
+              "name": "backupplans.ops.lab.example",
+              "namespace": null,
+              "file": "labs/cka/04-work-with-a-custom-resource-and-its-operator/manifests/10-crd.yaml"
+            },
+            {
+              "kind": "ServiceAccount",
+              "name": "backup-operator",
+              "namespace": "data",
+              "file": "labs/cka/04-work-with-a-custom-resource-and-its-operator/manifests/20-operator.yaml"
+            },
+            {
+              "kind": "ClusterRole",
+              "name": "backup-operator",
+              "namespace": null,
+              "file": "labs/cka/04-work-with-a-custom-resource-and-its-operator/manifests/20-operator.yaml"
+            },
+            {
+              "kind": "ClusterRoleBinding",
+              "name": "backup-operator",
+              "namespace": null,
+              "file": "labs/cka/04-work-with-a-custom-resource-and-its-operator/manifests/20-operator.yaml"
+            }
+          ],
+          "checks": [
+            "explain text saved",
+            "schedule",
+            "target and retention",
+            "operator can watch",
+            "operator can update status",
+            "operator still can't delete"
+          ]
+        },
+        {
+          "id": "cka-05",
+          "title": "Upgrade a control plane with kubeadm",
+          "exam": "cka",
+          "topic": "Cluster architecture",
+          "goal": "Upgrade a control plane in the right order, with kubeadm first and the kubelet last",
+          "points": 6,
+          "minutes": 10,
+          "clusters": [
+            "cka",
+            "cka-up"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 5,
+          "folder": "labs/cka/05-upgrade-a-control-plane-with-kubeadm",
+          "objects": [],
+          "checks": [
+            "kubelet is v1.37.0",
+            "API server is v1.37.0",
+            "node is schedulable",
+            "node is Ready"
+          ]
+        },
+        {
+          "id": "cka-06",
+          "title": "Autoscale a Deployment",
+          "exam": "cka",
+          "topic": "Workloads and scheduling",
+          "goal": "Scale a Deployment on CPU use, which needs a CPU request to measure against",
+          "points": 5,
+          "minutes": 5,
+          "clusters": [
+            "cka"
+          ],
+          "addons": [
+            "metrics-server"
+          ],
+          "ready": [
+            "web"
+          ],
+          "uses_labs": [],
+          "number": 6,
+          "folder": "labs/cka/06-autoscale-a-deployment",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "web",
+              "namespace": null,
+              "file": "labs/cka/06-autoscale-a-deployment/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "api",
+              "namespace": "web",
+              "file": "labs/cka/06-autoscale-a-deployment/manifests/10-api.yaml"
+            }
+          ],
+          "checks": [
+            "min and max",
+            "CPU target 60",
+            "scale-down window",
+            "requests set",
+            "at least 2 replicas run (allow a minute)"
+          ]
+        },
+        {
+          "id": "cka-07",
+          "title": "A safe rollout and a rollback",
+          "exam": "cka",
+          "topic": "Workloads and scheduling",
+          "goal": "Roll out a change without losing capacity, and go back when it fails",
+          "points": 5,
+          "minutes": 5,
+          "clusters": [
+            "cka"
+          ],
+          "addons": [],
+          "ready": [
+            "shop"
+          ],
+          "uses_labs": [],
+          "number": 7,
+          "folder": "labs/cka/07-a-safe-rollout-and-a-rollback",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "shop",
+              "namespace": null,
+              "file": "labs/cka/07-a-safe-rollout-and-a-rollback/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "checkout",
+              "namespace": "shop",
+              "file": "labs/cka/07-a-safe-rollout-and-a-rollback/manifests/10-checkout.yaml"
+            }
+          ],
+          "checks": [
+            "strategy",
+            "image is 1.29",
+            "change cause",
+            "4 ready",
+            "answer file"
+          ]
+        },
+        {
+          "id": "cka-08",
+          "title": "Place Pods with affinity, a taint and limits",
+          "exam": "cka",
+          "topic": "Workloads and scheduling",
+          "goal": "Send Pods to the right node with a label, node affinity, a taint and a toleration",
+          "points": 5,
+          "minutes": 6,
+          "clusters": [
+            "cka"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 8,
+          "folder": "labs/cka/08-place-pods-with-affinity-a-taint-and-limits",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "data",
+              "namespace": null,
+              "file": "labs/cka/08-place-pods-with-affinity-a-taint-and-limits/manifests/00-namespaces.yaml"
+            }
+          ],
+          "checks": [
+            "both Pods on cka-worker",
+            "uses required node affinity",
+            "taint is NoSchedule only",
+            "limits"
+          ]
+        },
+        {
+          "id": "cka-09",
+          "title": "Move an Ingress to the Gateway API",
+          "exam": "cka",
+          "topic": "Services and networking",
+          "goal": "Move traffic from an Ingress to a Gateway and an HTTPRoute with no gap",
+          "points": 7,
+          "minutes": 9,
+          "clusters": [
+            "cka"
+          ],
+          "addons": [
+            "traefik"
+          ],
+          "ready": [
+            "traefik",
+            "legacy"
+          ],
+          "uses_labs": [],
+          "number": 9,
+          "folder": "labs/cka/09-move-an-ingress-to-the-gateway-api",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "legacy",
+              "namespace": null,
+              "file": "labs/cka/09-move-an-ingress-to-the-gateway-api/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "ConfigMap",
+              "name": "pages",
+              "namespace": "legacy",
+              "file": "labs/cka/09-move-an-ingress-to-the-gateway-api/manifests/10-store.yaml"
+            },
+            {
+              "kind": "ConfigMap",
+              "name": "pages-api",
+              "namespace": "legacy",
+              "file": "labs/cka/09-move-an-ingress-to-the-gateway-api/manifests/10-store.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "store",
+              "namespace": "legacy",
+              "file": "labs/cka/09-move-an-ingress-to-the-gateway-api/manifests/10-store.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "store-api",
+              "namespace": "legacy",
+              "file": "labs/cka/09-move-an-ingress-to-the-gateway-api/manifests/10-store.yaml"
+            },
+            {
+              "kind": "Service",
+              "name": "store",
+              "namespace": "legacy",
+              "file": "labs/cka/09-move-an-ingress-to-the-gateway-api/manifests/10-store.yaml"
+            },
+            {
+              "kind": "Service",
+              "name": "store-api",
+              "namespace": "legacy",
+              "file": "labs/cka/09-move-an-ingress-to-the-gateway-api/manifests/10-store.yaml"
+            },
+            {
+              "kind": "Ingress",
+              "name": "store",
+              "namespace": "legacy",
+              "file": "labs/cka/09-move-an-ingress-to-the-gateway-api/manifests/10-store.yaml"
+            }
+          ],
+          "checks": [
+            "listener",
+            "route is accepted",
+            "/ reaches the storefront",
+            "/api/ reaches the API",
+            "header filter",
+            "Ingress is gone"
+          ]
+        },
+        {
+          "id": "cka-10",
+          "title": "Lock a namespace down with NetworkPolicy",
+          "exam": "cka",
+          "topic": "Services and networking",
+          "goal": "Deny all incoming traffic, then open one path between two namespaces",
+          "points": 5,
+          "minutes": 6,
+          "clusters": [
+            "cka"
+          ],
+          "addons": [],
+          "ready": [
+            "finance",
+            "frontend",
+            "ci"
+          ],
+          "uses_labs": [],
+          "number": 10,
+          "folder": "labs/cka/10-lock-a-namespace-down-with-networkpolicy",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "finance",
+              "namespace": null,
+              "file": "labs/cka/10-lock-a-namespace-down-with-networkpolicy/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Namespace",
+              "name": "frontend",
+              "namespace": null,
+              "file": "labs/cka/10-lock-a-namespace-down-with-networkpolicy/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Namespace",
+              "name": "ci",
+              "namespace": null,
+              "file": "labs/cka/10-lock-a-namespace-down-with-networkpolicy/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "ledger",
+              "namespace": "finance",
+              "file": "labs/cka/10-lock-a-namespace-down-with-networkpolicy/manifests/10-ledger.yaml"
+            },
+            {
+              "kind": "Service",
+              "name": "ledger",
+              "namespace": "finance",
+              "file": "labs/cka/10-lock-a-namespace-down-with-networkpolicy/manifests/10-ledger.yaml"
+            },
+            {
+              "kind": "Pod",
+              "name": "allowed",
+              "namespace": "frontend",
+              "file": "labs/cka/10-lock-a-namespace-down-with-networkpolicy/manifests/20-clients.yaml"
+            },
+            {
+              "kind": "Pod",
+              "name": "other",
+              "namespace": "frontend",
+              "file": "labs/cka/10-lock-a-namespace-down-with-networkpolicy/manifests/20-clients.yaml"
+            },
+            {
+              "kind": "Pod",
+              "name": "stranger",
+              "namespace": "ci",
+              "file": "labs/cka/10-lock-a-namespace-down-with-networkpolicy/manifests/20-clients.yaml"
+            }
+          ],
+          "checks": [
+            "the web Pod in frontend gets in",
+            "another Pod in frontend is blocked",
+            "a web Pod in another namespace is blocked",
+            "default-deny covers all Pods"
+          ]
+        },
+        {
+          "id": "cka-11",
+          "title": "Expose a Deployment on a NodePort",
+          "exam": "cka",
+          "topic": "Services and networking",
+          "goal": "Reach Pods from outside through a named port and a node port",
+          "points": 3,
+          "minutes": 4,
+          "clusters": [
+            "cka"
+          ],
+          "addons": [],
+          "ready": [
+            "web"
+          ],
+          "uses_labs": [],
+          "number": 11,
+          "folder": "labs/cka/11-expose-a-deployment-on-a-nodeport",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "web",
+              "namespace": null,
+              "file": "labs/cka/11-expose-a-deployment-on-a-nodeport/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "portal",
+              "namespace": "web",
+              "file": "labs/cka/11-expose-a-deployment-on-a-nodeport/manifests/10-portal.yaml"
+            }
+          ],
+          "checks": [
+            "answers on the node port",
+            "targets the port by name",
+            "2 addresses saved"
+          ]
+        },
+        {
+          "id": "cka-12",
+          "title": "Add a name to CoreDNS",
+          "exam": "cka",
+          "topic": "Services and networking",
+          "goal": "Teach the cluster's DNS a name and keep every other name working",
+          "points": 5,
+          "minutes": 6,
+          "clusters": [
+            "cka"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [
+            10
+          ],
+          "number": 12,
+          "folder": "labs/cka/12-add-a-name-to-coredns",
+          "objects": [],
+          "checks": [
+            "the old name resolves (allow a minute)",
+            "normal names still resolve",
+            "backup holds the old config"
+          ]
+        },
+        {
+          "id": "cka-13",
+          "title": "Make a StorageClass and reuse a released volume",
+          "exam": "cka",
+          "topic": "Storage",
+          "goal": "Set how volumes are made, and bring a released volume back with its data",
+          "points": 10,
+          "minutes": 11,
+          "clusters": [
+            "cka"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 13,
+          "folder": "labs/cka/13-make-a-storageclass-and-reuse-a-released-volume",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "storage",
+              "namespace": null,
+              "file": "labs/cka/13-make-a-storageclass-and-reuse-a-released-volume/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "PersistentVolume",
+              "name": "archive-pv",
+              "namespace": null,
+              "file": "labs/cka/13-make-a-storageclass-and-reuse-a-released-volume/manifests/10-archive.yaml"
+            },
+            {
+              "kind": "PersistentVolumeClaim",
+              "name": "old-claim",
+              "namespace": "storage",
+              "file": "labs/cka/13-make-a-storageclass-and-reuse-a-released-volume/manifests/10-archive.yaml"
+            }
+          ],
+          "checks": [
+            "class settings",
+            "only default class",
+            "cache claim is bound with the default class",
+            "cache Pod mounts it",
+            "archive claim is bound to archive-pv",
+            "data is still there",
+            "mounted read-only"
+          ]
+        },
+        {
+          "id": "cka-14",
+          "title": "Bring a node back",
+          "exam": "cka",
+          "topic": "Troubleshooting",
+          "goal": "Find out why a kubelet stopped, and repair the node",
+          "points": 8,
+          "minutes": 7,
+          "clusters": [
+            "cka"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 14,
+          "folder": "labs/cka/14-bring-a-node-back",
+          "objects": [],
+          "checks": [
+            "node is Ready (allow a minute)",
+            "kubelet starts at boot",
+            "reason saved"
+          ]
+        },
+        {
+          "id": "cka-15",
+          "title": "Repair a control plane",
+          "exam": "cka",
+          "topic": "Troubleshooting",
+          "goal": "Repair static Pods when the API server doesn't answer",
+          "points": 9,
+          "minutes": 9,
+          "clusters": [
+            "cka-fix"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 15,
+          "folder": "labs/cka/15-repair-a-control-plane",
+          "objects": [],
+          "checks": [
+            "API server answers (allow a minute)",
+            "scheduler is Ready",
+            "2 probe Pods are ready"
+          ]
+        },
+        {
+          "id": "cka-16",
+          "title": "A Service that doesn't answer",
+          "exam": "cka",
+          "topic": "Troubleshooting",
+          "goal": "Follow a request from a Service's selector to the Pod's port",
+          "points": 6,
+          "minutes": 6,
+          "clusters": [
+            "cka"
+          ],
+          "addons": [],
+          "ready": [
+            "orders"
+          ],
+          "uses_labs": [],
+          "number": 16,
+          "folder": "labs/cka/16-a-service-that-doesnt-answer",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "orders",
+              "namespace": null,
+              "file": "labs/cka/16-a-service-that-doesnt-answer/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "ConfigMap",
+              "name": "site",
+              "namespace": "orders",
+              "file": "labs/cka/16-a-service-that-doesnt-answer/manifests/10-orders.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "orders",
+              "namespace": "orders",
+              "file": "labs/cka/16-a-service-that-doesnt-answer/manifests/10-orders.yaml"
+            },
+            {
+              "kind": "Service",
+              "name": "orders",
+              "namespace": "orders",
+              "file": "labs/cka/16-a-service-that-doesnt-answer/manifests/10-orders.yaml"
+            },
+            {
+              "kind": "NetworkPolicy",
+              "name": "orders-in",
+              "namespace": "orders",
+              "file": "labs/cka/16-a-service-that-doesnt-answer/manifests/10-orders.yaml"
+            },
+            {
+              "kind": "Pod",
+              "name": "client",
+              "namespace": "orders",
+              "file": "labs/cka/16-a-service-that-doesnt-answer/manifests/10-orders.yaml"
+            }
+          ],
+          "checks": [
+            "client gets the page",
+            "Deployment and policy unchanged"
+          ]
+        },
+        {
+          "id": "cka-17",
+          "title": "Logs and resource use",
+          "exam": "cka",
+          "topic": "Troubleshooting",
+          "goal": "Get logs out of a file with a sidecar, and find the busiest Pod",
+          "points": 7,
+          "minutes": 6,
+          "clusters": [
+            "cka"
+          ],
+          "addons": [
+            "metrics-server"
+          ],
+          "ready": [
+            "logs"
+          ],
+          "uses_labs": [],
+          "number": 17,
+          "folder": "labs/cka/17-logs-and-resource-use",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "logs",
+              "namespace": null,
+              "file": "labs/cka/17-logs-and-resource-use/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Namespace",
+              "name": "busy",
+              "namespace": null,
+              "file": "labs/cka/17-logs-and-resource-use/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "billing",
+              "namespace": "logs",
+              "file": "labs/cka/17-logs-and-resource-use/manifests/10-billing.yaml"
+            },
+            {
+              "kind": "Pod",
+              "name": "worker-1",
+              "namespace": "busy",
+              "file": "labs/cka/17-logs-and-resource-use/manifests/20-busy.yaml"
+            },
+            {
+              "kind": "Pod",
+              "name": "worker-2",
+              "namespace": "busy",
+              "file": "labs/cka/17-logs-and-resource-use/manifests/20-busy.yaml"
+            },
+            {
+              "kind": "Pod",
+              "name": "worker-3",
+              "namespace": "busy",
+              "file": "labs/cka/17-logs-and-resource-use/manifests/20-busy.yaml"
+            }
+          ],
+          "checks": [
+            "sidecar is an init container that keeps running",
+            "sidecar streams the log",
+            "5 error lines",
+            "busiest Pod"
+          ]
+        }
+      ]
+    },
+    {
+      "exam": "cks",
+      "audience": "security specialists",
+      "labs": [
+        {
+          "id": "cks-01",
+          "title": "Keep Pods away from node metadata",
+          "exam": "cks",
+          "topic": "Cluster setup",
+          "goal": "Block one address for every Pod in a namespace and keep DNS working",
+          "points": 5,
+          "minutes": 5,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [],
+          "ready": [
+            "apps"
+          ],
+          "uses_labs": [],
+          "number": 1,
+          "folder": "labs/cks/01-keep-pods-away-from-node-metadata",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "apps",
+              "namespace": null,
+              "file": "labs/cks/01-keep-pods-away-from-node-metadata/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "ConfigMap",
+              "name": "metadata",
+              "namespace": "kube-system",
+              "file": "labs/cks/01-keep-pods-away-from-node-metadata/manifests/10-metadata-service.yaml"
+            },
+            {
+              "kind": "Pod",
+              "name": "metadata-service",
+              "namespace": "kube-system",
+              "file": "labs/cks/01-keep-pods-away-from-node-metadata/manifests/10-metadata-service.yaml"
+            },
+            {
+              "kind": "Pod",
+              "name": "web",
+              "namespace": "apps",
+              "file": "labs/cks/01-keep-pods-away-from-node-metadata/manifests/20-apps.yaml"
+            },
+            {
+              "kind": "Service",
+              "name": "web",
+              "namespace": "apps",
+              "file": "labs/cks/01-keep-pods-away-from-node-metadata/manifests/20-apps.yaml"
+            },
+            {
+              "kind": "Pod",
+              "name": "tool",
+              "namespace": "apps",
+              "file": "labs/cks/01-keep-pods-away-from-node-metadata/manifests/20-apps.yaml"
+            }
+          ],
+          "checks": [
+            "metadata is blocked",
+            "DNS and other traffic still work",
+            "covers all Pods, egress only"
+          ]
+        },
+        {
+          "id": "cks-02",
+          "title": "Fix CIS benchmark findings",
+          "exam": "cks",
+          "topic": "Cluster setup",
+          "goal": "Close the kubelet's open door and turn profiling off",
+          "points": 5,
+          "minutes": 7,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 2,
+          "folder": "labs/cks/02-fix-cis-benchmark-findings",
+          "objects": [],
+          "checks": [
+            "kubelet turns anonymous requests away",
+            "kubelet authorization is Webhook",
+            "controller manager profiling is off",
+            "scheduler profiling is off",
+            "worker is Ready"
+          ]
+        },
+        {
+          "id": "cks-03",
+          "title": "Serve an Ingress over TLS",
+          "exam": "cks",
+          "topic": "Cluster setup",
+          "goal": "Serve an app over HTTPS with your own certificate",
+          "points": 3,
+          "minutes": 4,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [
+            "traefik"
+          ],
+          "ready": [
+            "traefik",
+            "shopfront"
+          ],
+          "uses_labs": [],
+          "number": 3,
+          "folder": "labs/cks/03-serve-an-ingress-over-tls",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "shopfront",
+              "namespace": null,
+              "file": "labs/cks/03-serve-an-ingress-over-tls/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "shop",
+              "namespace": "shopfront",
+              "file": "labs/cks/03-serve-an-ingress-over-tls/manifests/10-shop.yaml"
+            },
+            {
+              "kind": "Service",
+              "name": "shop",
+              "namespace": "shopfront",
+              "file": "labs/cks/03-serve-an-ingress-over-tls/manifests/10-shop.yaml"
+            }
+          ],
+          "checks": [
+            "Secret has the TLS type",
+            "answers over HTTPS with the right certificate",
+            "page is served"
+          ]
+        },
+        {
+          "id": "cks-04",
+          "title": "Verify the platform binaries",
+          "exam": "cks",
+          "topic": "Cluster setup",
+          "goal": "Find a changed binary by its checksum",
+          "points": 2,
+          "minutes": 2,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 4,
+          "folder": "labs/cks/04-verify-the-platform-binaries",
+          "objects": [],
+          "checks": [
+            "the changed binary is gone",
+            "the good ones are kept"
+          ]
+        },
+        {
+          "id": "cks-05",
+          "title": "Cut an over-wide role down",
+          "exam": "cks",
+          "topic": "Cluster hardening",
+          "goal": "Cut a cluster-wide role down to what the app needs",
+          "points": 5,
+          "minutes": 5,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 5,
+          "folder": "labs/cks/05-cut-an-over-wide-role-down",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "ops",
+              "namespace": null,
+              "file": "labs/cks/05-cut-an-over-wide-role-down/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "ServiceAccount",
+              "name": "reporter",
+              "namespace": "ops",
+              "file": "labs/cks/05-cut-an-over-wide-role-down/manifests/10-reporter.yaml"
+            },
+            {
+              "kind": "ClusterRole",
+              "name": "reporter",
+              "namespace": null,
+              "file": "labs/cks/05-cut-an-over-wide-role-down/manifests/10-reporter.yaml"
+            },
+            {
+              "kind": "ClusterRoleBinding",
+              "name": "reporter",
+              "namespace": null,
+              "file": "labs/cks/05-cut-an-over-wide-role-down/manifests/10-reporter.yaml"
+            },
+            {
+              "kind": "ServiceAccount",
+              "name": "helper",
+              "namespace": "ops",
+              "file": "labs/cks/05-cut-an-over-wide-role-down/manifests/20-helper.yaml"
+            },
+            {
+              "kind": "Role",
+              "name": "helper",
+              "namespace": "ops",
+              "file": "labs/cks/05-cut-an-over-wide-role-down/manifests/20-helper.yaml"
+            },
+            {
+              "kind": "RoleBinding",
+              "name": "helper",
+              "namespace": "ops",
+              "file": "labs/cks/05-cut-an-over-wide-role-down/manifests/20-helper.yaml"
+            }
+          ],
+          "checks": [
+            "authorization is on (task 7)",
+            "reporter can list Pods and Deployments in ops",
+            "reporter can't read Secrets",
+            "reporter can't list Pods elsewhere",
+            "the cluster-wide role is gone",
+            "helper can't exec",
+            "helper can still create Pods"
+          ]
+        },
+        {
+          "id": "cks-06",
+          "title": "Tighten ServiceAccount tokens",
+          "exam": "cks",
+          "topic": "Cluster hardening",
+          "goal": "Take the automatic API token away and mount a short-lived one",
+          "points": 5,
+          "minutes": 5,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 6,
+          "folder": "labs/cks/06-tighten-serviceaccount-tokens",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "vault",
+              "namespace": null,
+              "file": "labs/cks/06-tighten-serviceaccount-tokens/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Pod",
+              "name": "client",
+              "namespace": "vault",
+              "file": "labs/cks/06-tighten-serviceaccount-tokens/manifests/10-client.yaml"
+            }
+          ],
+          "checks": [
+            "default gives no token",
+            "fetcher gives no token by itself",
+            "client uses fetcher",
+            "no standard token in the Pod",
+            "audience and lifetime",
+            "token is there"
+          ]
+        },
+        {
+          "id": "cks-07",
+          "title": "Close the API server",
+          "exam": "cks",
+          "topic": "Cluster hardening",
+          "goal": "Turn authorization back on in the API server",
+          "points": 5,
+          "minutes": 7,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 7,
+          "folder": "labs/cks/07-close-the-api-server",
+          "objects": [
+            {
+              "kind": "ClusterRoleBinding",
+              "name": "public-view",
+              "namespace": null,
+              "file": "labs/cks/07-close-the-api-server/manifests/10-public-view.yaml"
+            }
+          ],
+          "checks": [
+            "API server answers",
+            "Node and RBAC",
+            "NodeRestriction",
+            "anonymous users can't list Pods"
+          ]
+        },
+        {
+          "id": "cks-08",
+          "title": "Apply a seccomp profile",
+          "exam": "cks",
+          "topic": "System hardening",
+          "goal": "Limit the system calls of a container with a seccomp profile",
+          "points": 5,
+          "minutes": 5,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 8,
+          "folder": "labs/cks/08-apply-a-seccomp-profile",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "runtime",
+              "namespace": null,
+              "file": "labs/cks/08-apply-a-seccomp-profile/manifests/00-namespaces.yaml"
+            }
+          ],
+          "checks": [
+            "locked uses the profile",
+            "chmod fails in locked",
+            "plain uses RuntimeDefault",
+            "error saved"
+          ]
+        },
+        {
+          "id": "cks-09",
+          "title": "Remove an unwanted service from a node",
+          "exam": "cks",
+          "topic": "System hardening",
+          "goal": "Find a hidden listener on a node and remove it for good",
+          "points": 5,
+          "minutes": 5,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 9,
+          "folder": "labs/cks/09-remove-an-unwanted-service-from-a-node",
+          "objects": [],
+          "checks": [
+            "nothing listens on 6667",
+            "unit file is gone",
+            "program is gone",
+            "unit named"
+          ]
+        },
+        {
+          "id": "cks-10",
+          "title": "Enforce the restricted Pod security standard",
+          "exam": "cks",
+          "topic": "Minimize microservice vulnerabilities",
+          "goal": "Enforce the restricted Pod security standard and make an app fit it",
+          "points": 5,
+          "minutes": 5,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [],
+          "ready": [
+            "payments"
+          ],
+          "uses_labs": [],
+          "number": 10,
+          "folder": "labs/cks/10-enforce-the-restricted-pod-security-standard",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "payments",
+              "namespace": null,
+              "file": "labs/cks/10-enforce-the-restricted-pod-security-standard/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "gateway",
+              "namespace": "payments",
+              "file": "labs/cks/10-enforce-the-restricted-pod-security-standard/manifests/10-gateway.yaml"
+            }
+          ],
+          "checks": [
+            "namespace enforces restricted",
+            "2 updated Pods run",
+            "not privileged",
+            "a privileged Pod is refused"
+          ]
+        },
+        {
+          "id": "cks-11",
+          "title": "Encrypt Secrets in etcd",
+          "exam": "cks",
+          "topic": "Minimize microservice vulnerabilities",
+          "goal": "Encrypt Secrets in etcd, the old ones too",
+          "points": 6,
+          "minutes": 9,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 11,
+          "folder": "labs/cks/11-encrypt-secrets-in-etcd",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "vault",
+              "namespace": null,
+              "file": "labs/cks/11-encrypt-secrets-in-etcd/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Secret",
+              "name": "db",
+              "namespace": "vault",
+              "file": "labs/cks/11-encrypt-secrets-in-etcd/manifests/10-secret.yaml"
+            }
+          ],
+          "checks": [
+            "API server answers",
+            "db is stored encrypted",
+            "the password isn't readable in etcd",
+            "db still reads normally"
+          ]
+        },
+        {
+          "id": "cks-12",
+          "title": "Run a workload in another runtime",
+          "exam": "cks",
+          "topic": "Minimize microservice vulnerabilities",
+          "goal": "Run a workload with another container runtime",
+          "points": 4,
+          "minutes": 4,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [],
+          "ready": [
+            "sandbox"
+          ],
+          "uses_labs": [],
+          "number": 12,
+          "folder": "labs/cks/12-run-a-workload-in-another-runtime",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "sandbox",
+              "namespace": null,
+              "file": "labs/cks/12-run-a-workload-in-another-runtime/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "untrusted",
+              "namespace": "sandbox",
+              "file": "labs/cks/12-run-a-workload-in-another-runtime/manifests/10-untrusted.yaml"
+            }
+          ],
+          "checks": [
+            "handler",
+            "Deployment runs with it"
+          ]
+        },
+        {
+          "id": "cks-13",
+          "title": "Require mutual TLS between Pods",
+          "exam": "cks",
+          "topic": "Minimize microservice vulnerabilities",
+          "goal": "Accept only mutual TLS between Pods in a mesh",
+          "points": 5,
+          "minutes": 5,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [
+            "istio"
+          ],
+          "ready": [
+            "istio-system",
+            "mesh"
+          ],
+          "uses_labs": [],
+          "number": 13,
+          "folder": "labs/cks/13-require-mutual-tls-between-pods",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "mesh",
+              "namespace": null,
+              "file": "labs/cks/13-require-mutual-tls-between-pods/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Namespace",
+              "name": "legacy-apps",
+              "namespace": null,
+              "file": "labs/cks/13-require-mutual-tls-between-pods/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "accounts",
+              "namespace": "mesh",
+              "file": "labs/cks/13-require-mutual-tls-between-pods/manifests/10-mesh.yaml"
+            },
+            {
+              "kind": "Service",
+              "name": "accounts",
+              "namespace": "mesh",
+              "file": "labs/cks/13-require-mutual-tls-between-pods/manifests/10-mesh.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "caller",
+              "namespace": "mesh",
+              "file": "labs/cks/13-require-mutual-tls-between-pods/manifests/10-mesh.yaml"
+            },
+            {
+              "kind": "Pod",
+              "name": "outsider",
+              "namespace": "legacy-apps",
+              "file": "labs/cks/13-require-mutual-tls-between-pods/manifests/10-mesh.yaml"
+            }
+          ],
+          "checks": [
+            "both workloads have the sidecar",
+            "mode is STRICT",
+            "caller gets in",
+            "outsider is refused"
+          ]
+        },
+        {
+          "id": "cks-14",
+          "title": "Shrink and clean a container image",
+          "exam": "cks",
+          "topic": "Supply chain security",
+          "goal": "Build a small image with no shell, no root user and no secret in its history",
+          "points": 5,
+          "minutes": 7,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 14,
+          "folder": "labs/cks/14-shrink-and-clean-a-container-image",
+          "objects": [],
+          "checks": [
+            "image is under 20 MB",
+            "runs as 65532",
+            "no token in the config or history",
+            "no shell",
+            "it starts"
+          ]
+        },
+        {
+          "id": "cks-15",
+          "title": "Trace a package with an SBOM",
+          "exam": "cks",
+          "topic": "Supply chain security",
+          "goal": "List what is in an image, and find which images hold a package",
+          "points": 5,
+          "minutes": 6,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 15,
+          "folder": "labs/cks/15-trace-a-package-with-an-sbom",
+          "objects": [],
+          "checks": [
+            "SBOM is SPDX",
+            "SBOM lists the package",
+            "the right images"
+          ]
+        },
+        {
+          "id": "cks-16",
+          "title": "Allow only a trusted registry",
+          "exam": "cks",
+          "topic": "Supply chain security",
+          "goal": "Refuse images from other registries with an admission policy",
+          "points": 6,
+          "minutes": 7,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [
+            1
+          ],
+          "number": 16,
+          "folder": "labs/cks/16-allow-only-a-trusted-registry",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "build",
+              "namespace": null,
+              "file": "labs/cks/16-allow-only-a-trusted-registry/manifests/00-namespaces.yaml"
+            }
+          ],
+          "checks": [
+            "outside image is refused with the message",
+            "trusted image is accepted",
+            "init containers count too",
+            "other namespaces aren't affected"
+          ]
+        },
+        {
+          "id": "cks-17",
+          "title": "Fix a manifest with static analysis",
+          "exam": "cks",
+          "topic": "Supply chain security",
+          "goal": "Score a risky manifest and make it safe",
+          "points": 4,
+          "minutes": 4,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 17,
+          "folder": "labs/cks/17-fix-a-manifest-with-static-analysis",
+          "objects": [],
+          "checks": [
+            "score is at least 8",
+            "no critical findings",
+            "same image and command",
+            "no host access left"
+          ]
+        },
+        {
+          "id": "cks-18",
+          "title": "Turn on audit logging",
+          "exam": "cks",
+          "topic": "Monitoring, logging and runtime security",
+          "goal": "Log who changes what in the API server, and nothing else",
+          "points": 7,
+          "minutes": 8,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [
+            1,
+            10,
+            11
+          ],
+          "number": 18,
+          "folder": "labs/cks/18-turn-on-audit-logging",
+          "objects": [],
+          "checks": [
+            "API server answers",
+            "Secret reads are logged, without content",
+            "Deployment changes in payments are logged in full",
+            "nothing else is logged",
+            "rotation settings"
+          ]
+        },
+        {
+          "id": "cks-19",
+          "title": "Find, contain and detect a bad workload",
+          "exam": "cks",
+          "topic": "Monitoring, logging and runtime security",
+          "goal": "Find a Pod that steals a file, cut it off and write a rule that detects it",
+          "points": 8,
+          "minutes": 8,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [],
+          "ready": [
+            "intake"
+          ],
+          "uses_labs": [],
+          "number": 19,
+          "folder": "labs/cks/19-find-contain-and-detect-a-bad-workload",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "intake",
+              "namespace": null,
+              "file": "labs/cks/19-find-contain-and-detect-a-bad-workload/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "resize",
+              "namespace": "intake",
+              "file": "labs/cks/19-find-contain-and-detect-a-bad-workload/manifests/10-intake.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "thumbs",
+              "namespace": "intake",
+              "file": "labs/cks/19-find-contain-and-detect-a-bad-workload/manifests/10-intake.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "convert",
+              "namespace": "intake",
+              "file": "labs/cks/19-find-contain-and-detect-a-bad-workload/manifests/10-intake.yaml"
+            }
+          ],
+          "checks": [
+            "suspect",
+            "quarantine covers only its Pods, both ways",
+            "the Pods still run",
+            "Falco accepts the rule",
+            "rule has the name, priority and file"
+          ]
+        },
+        {
+          "id": "cks-20",
+          "title": "Make a container immutable",
+          "exam": "cks",
+          "topic": "Monitoring, logging and runtime security",
+          "goal": "Run a container that can't change its own files",
+          "points": 5,
+          "minutes": 4,
+          "clusters": [
+            "cks"
+          ],
+          "addons": [],
+          "ready": [
+            "runtime"
+          ],
+          "uses_labs": [],
+          "number": 20,
+          "folder": "labs/cks/20-make-a-container-immutable",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "runtime",
+              "namespace": null,
+              "file": "labs/cks/20-make-a-container-immutable/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "cachebox",
+              "namespace": "runtime",
+              "file": "labs/cks/20-make-a-container-immutable/manifests/10-cachebox.yaml"
+            }
+          ],
+          "checks": [
+            "root filesystem is read-only",
+            "it runs",
+            "the web folder can't be changed",
+            "only emptyDir volumes"
+          ]
+        }
+      ]
+    },
+    {
+      "exam": "ckad",
+      "audience": "application developers",
+      "labs": [
+        {
+          "id": "ckad-01",
+          "title": "Build and save an image",
+          "exam": "ckad",
+          "topic": "Application design and build",
+          "goal": "Fix a Dockerfile, use a build argument and save the image",
+          "points": 5,
+          "minutes": 5,
+          "clusters": [
+            "ckad"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 1,
+          "folder": "labs/ckad/01-build-and-save-an-image",
+          "objects": [],
+          "checks": [
+            "image prints the greeting",
+            "tar file holds the image",
+            "version is a build argument"
+          ]
+        },
+        {
+          "id": "ckad-02",
+          "title": "A CronJob with limits",
+          "exam": "ckad",
+          "topic": "Application design and build",
+          "goal": "Run a Job on a schedule, with limits on time, retries and history",
+          "points": 5,
+          "minutes": 5,
+          "clusters": [
+            "ckad"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 2,
+          "folder": "labs/ckad/02-a-cronjob-with-limits",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "reports",
+              "namespace": null,
+              "file": "labs/ckad/02-a-cronjob-with-limits/manifests/00-namespaces.yaml"
+            }
+          ],
+          "checks": [
+            "schedule, skipping, history and limits",
+            "digest-now finished",
+            "digest-now came from the CronJob"
+          ]
+        },
+        {
+          "id": "ckad-03",
+          "title": "Init container and sidecar in one Pod",
+          "exam": "ckad",
+          "topic": "Application design and build",
+          "goal": "Share a volume between an init container, a sidecar and a web server",
+          "points": 5,
+          "minutes": 7,
+          "clusters": [
+            "ckad"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 3,
+          "folder": "labs/ckad/03-init-container-and-sidecar-in-one-pod",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "media",
+              "namespace": null,
+              "file": "labs/ckad/03-init-container-and-sidecar-in-one-pod/manifests/00-namespaces.yaml"
+            }
+          ],
+          "checks": [
+            "web serves the page",
+            "sidecar is native",
+            "sidecar writes the log",
+            "web can't write to the volume"
+          ]
+        },
+        {
+          "id": "ckad-04",
+          "title": "Keep data when a Pod is replaced",
+          "exam": "ckad",
+          "topic": "Application design and build",
+          "goal": "Keep an app's data when its Pod is replaced",
+          "points": 5,
+          "minutes": 5,
+          "clusters": [
+            "ckad"
+          ],
+          "addons": [],
+          "ready": [
+            "notes"
+          ],
+          "uses_labs": [],
+          "number": 4,
+          "folder": "labs/ckad/04-keep-data-when-a-pod-is-replaced",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "notes",
+              "namespace": null,
+              "file": "labs/ckad/04-keep-data-when-a-pod-is-replaced/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "pad",
+              "namespace": "notes",
+              "file": "labs/ckad/04-keep-data-when-a-pod-is-replaced/manifests/10-pad.yaml"
+            }
+          ],
+          "checks": [
+            "claim is bound",
+            "mounted from the claim",
+            "file is there"
+          ]
+        },
+        {
+          "id": "ckad-05",
+          "title": "Run a canary",
+          "exam": "ckad",
+          "topic": "Application deployment",
+          "goal": "Send a fifth of the traffic to a new version",
+          "points": 6,
+          "minutes": 6,
+          "clusters": [
+            "ckad"
+          ],
+          "addons": [],
+          "ready": [
+            "shop"
+          ],
+          "uses_labs": [],
+          "number": 5,
+          "folder": "labs/ckad/05-run-a-canary",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "shop",
+              "namespace": null,
+              "file": "labs/ckad/05-run-a-canary/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "ConfigMap",
+              "name": "v1",
+              "namespace": "shop",
+              "file": "labs/ckad/05-run-a-canary/manifests/10-shop.yaml"
+            },
+            {
+              "kind": "ConfigMap",
+              "name": "v2",
+              "namespace": "shop",
+              "file": "labs/ckad/05-run-a-canary/manifests/10-shop.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "shop",
+              "namespace": "shop",
+              "file": "labs/ckad/05-run-a-canary/manifests/10-shop.yaml"
+            },
+            {
+              "kind": "Service",
+              "name": "shop",
+              "namespace": "shop",
+              "file": "labs/ckad/05-run-a-canary/manifests/10-shop.yaml"
+            },
+            {
+              "kind": "Pod",
+              "name": "client",
+              "namespace": "shop",
+              "file": "labs/ckad/05-run-a-canary/manifests/10-shop.yaml"
+            }
+          ],
+          "checks": [
+            "4 stable Pods and 1 canary",
+            "Service sends to 5 Pods",
+            "both versions answer"
+          ]
+        },
+        {
+          "id": "ckad-06",
+          "title": "Recover a stuck rollout",
+          "exam": "ckad",
+          "topic": "Application deployment",
+          "goal": "Find the last version that worked and go back to it",
+          "points": 4,
+          "minutes": 4,
+          "clusters": [
+            "ckad"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 6,
+          "folder": "labs/ckad/06-recover-a-stuck-rollout",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "release",
+              "namespace": null,
+              "file": "labs/ckad/06-recover-a-stuck-rollout/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "portal",
+              "namespace": "release",
+              "file": "labs/ckad/06-recover-a-stuck-rollout/manifests/10-portal.yaml"
+            }
+          ],
+          "checks": [
+            "image is 1.29",
+            "4 replicas are ready",
+            "revision saved"
+          ]
+        },
+        {
+          "id": "ckad-07",
+          "title": "Clean up Helm releases",
+          "exam": "ckad",
+          "topic": "Application deployment",
+          "goal": "Remove failed and old Helm releases, and upgrade the one that stays",
+          "points": 5,
+          "minutes": 5,
+          "clusters": [
+            "ckad"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 7,
+          "folder": "labs/ckad/07-clean-up-helm-releases",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "tools",
+              "namespace": null,
+              "file": "labs/ckad/07-clean-up-helm-releases/manifests/00-namespaces.yaml"
+            }
+          ],
+          "checks": [
+            "only dashboard is left",
+            "2 replicas of 1.29 run",
+            "values saved"
+          ]
+        },
+        {
+          "id": "ckad-08",
+          "title": "Configure an app with Kustomize",
+          "exam": "ckad",
+          "topic": "Application deployment",
+          "goal": "Generate config with Kustomize so that a change restarts the Pods",
+          "points": 5,
+          "minutes": 6,
+          "clusters": [
+            "ckad"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 8,
+          "folder": "labs/ckad/08-configure-an-app-with-kustomize",
+          "objects": [],
+          "checks": [
+            "2 replicas are ready",
+            "Pods have the new color",
+            "ConfigMap is generated, with a hash",
+            "label is on the Deployment, not in its selector"
+          ]
+        },
+        {
+          "id": "ckad-09",
+          "title": "Add the three probes",
+          "exam": "ckad",
+          "topic": "Application observability and maintenance",
+          "goal": "Tell Kubernetes when an app has started, is ready and is alive",
+          "points": 5,
+          "minutes": 5,
+          "clusters": [
+            "ckad"
+          ],
+          "addons": [],
+          "ready": [
+            "probes"
+          ],
+          "uses_labs": [],
+          "number": 9,
+          "folder": "labs/ckad/09-add-the-three-probes",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "probes",
+              "namespace": null,
+              "file": "labs/ckad/09-add-the-three-probes/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "web",
+              "namespace": "probes",
+              "file": "labs/ckad/09-add-the-three-probes/manifests/10-web.yaml"
+            }
+          ],
+          "checks": [
+            "startup",
+            "readiness",
+            "liveness",
+            "the Pod is ready and doesn't restart"
+          ]
+        },
+        {
+          "id": "ckad-10",
+          "title": "Update a manifest with old API versions",
+          "exam": "ckad",
+          "topic": "Application observability and maintenance",
+          "goal": "Bring a manifest up to the API versions of today",
+          "points": 4,
+          "minutes": 4,
+          "clusters": [
+            "ckad"
+          ],
+          "addons": [],
+          "ready": [
+            "legacy"
+          ],
+          "uses_labs": [],
+          "number": 10,
+          "folder": "labs/ckad/10-update-a-manifest-with-old-api-versions",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "legacy",
+              "namespace": null,
+              "file": "labs/ckad/10-update-a-manifest-with-old-api-versions/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "web",
+              "namespace": "legacy",
+              "file": "labs/ckad/10-update-a-manifest-with-old-api-versions/manifests/10-web.yaml"
+            }
+          ],
+          "checks": [
+            "disruption budget",
+            "autoscaler",
+            "no old versions in the file"
+          ]
+        },
+        {
+          "id": "ckad-11",
+          "title": "Debug an app that won't start",
+          "exam": "ckad",
+          "topic": "Application observability and maintenance",
+          "goal": "Read a crash log and fix the cause, then the probe",
+          "points": 6,
+          "minutes": 7,
+          "clusters": [
+            "ckad"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 11,
+          "folder": "labs/ckad/11-debug-an-app-that-wont-start",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "broken",
+              "namespace": null,
+              "file": "labs/ckad/11-debug-an-app-that-wont-start/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "ConfigMap",
+              "name": "app",
+              "namespace": "broken",
+              "file": "labs/ckad/11-debug-an-app-that-wont-start/manifests/10-importer.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "importer",
+              "namespace": "broken",
+              "file": "labs/ckad/11-debug-an-app-that-wont-start/manifests/10-importer.yaml"
+            }
+          ],
+          "checks": [
+            "message saved",
+            "Pod is ready",
+            "value comes from the ConfigMap",
+            "ConfigMap is unchanged"
+          ]
+        },
+        {
+          "id": "ckad-12",
+          "title": "Feed an app from a ConfigMap and a Secret",
+          "exam": "ckad",
+          "topic": "Application environment, configuration and security",
+          "goal": "Pass settings as environment variables and a Secret as a file",
+          "points": 6,
+          "minutes": 6,
+          "clusters": [
+            "ckad"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 12,
+          "folder": "labs/ckad/12-feed-an-app-from-a-configmap-and-a-secret",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "config",
+              "namespace": null,
+              "file": "labs/ckad/12-feed-an-app-from-a-configmap-and-a-secret/manifests/00-namespaces.yaml"
+            }
+          ],
+          "checks": [
+            "variables with the prefix",
+            "token file",
+            "only the owner can read it",
+            "ConfigMap is immutable"
+          ]
+        },
+        {
+          "id": "ckad-13",
+          "title": "Fit a Deployment into a quota",
+          "exam": "ckad",
+          "topic": "Application environment, configuration and security",
+          "goal": "Share out a namespace's quota between equal Pods",
+          "points": 5,
+          "minutes": 5,
+          "clusters": [
+            "ckad"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 13,
+          "folder": "labs/ckad/13-fit-a-deployment-into-a-quota",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "limits",
+              "namespace": null,
+              "file": "labs/ckad/13-fit-a-deployment-into-a-quota/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "ResourceQuota",
+              "name": "team",
+              "namespace": "limits",
+              "file": "labs/ckad/13-fit-a-deployment-into-a-quota/manifests/10-limits.yaml"
+            },
+            {
+              "kind": "LimitRange",
+              "name": "each",
+              "namespace": "limits",
+              "file": "labs/ckad/13-fit-a-deployment-into-a-quota/manifests/10-limits.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "batch",
+              "namespace": "limits",
+              "file": "labs/ckad/13-fit-a-deployment-into-a-quota/manifests/20-batch.yaml"
+            }
+          ],
+          "checks": [
+            "4 Pods are ready",
+            "requests and limit",
+            "quota is unchanged"
+          ]
+        },
+        {
+          "id": "ckad-14",
+          "title": "Pick the right ServiceAccount",
+          "exam": "ckad",
+          "topic": "Application environment, configuration and security",
+          "goal": "Choose the ServiceAccount with just enough rights",
+          "points": 5,
+          "minutes": 5,
+          "clusters": [
+            "ckad"
+          ],
+          "addons": [],
+          "ready": [
+            "robots"
+          ],
+          "uses_labs": [],
+          "number": 14,
+          "folder": "labs/ckad/14-pick-the-right-serviceaccount",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "robots",
+              "namespace": null,
+              "file": "labs/ckad/14-pick-the-right-serviceaccount/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "ServiceAccount",
+              "name": "pod-reader",
+              "namespace": "robots",
+              "file": "labs/ckad/14-pick-the-right-serviceaccount/manifests/10-accounts.yaml"
+            },
+            {
+              "kind": "Role",
+              "name": "pods",
+              "namespace": "robots",
+              "file": "labs/ckad/14-pick-the-right-serviceaccount/manifests/10-accounts.yaml"
+            },
+            {
+              "kind": "RoleBinding",
+              "name": "pods",
+              "namespace": "robots",
+              "file": "labs/ckad/14-pick-the-right-serviceaccount/manifests/10-accounts.yaml"
+            },
+            {
+              "kind": "ServiceAccount",
+              "name": "cm-reader",
+              "namespace": "robots",
+              "file": "labs/ckad/14-pick-the-right-serviceaccount/manifests/10-accounts.yaml"
+            },
+            {
+              "kind": "Role",
+              "name": "cms",
+              "namespace": "robots",
+              "file": "labs/ckad/14-pick-the-right-serviceaccount/manifests/10-accounts.yaml"
+            },
+            {
+              "kind": "RoleBinding",
+              "name": "cms",
+              "namespace": "robots",
+              "file": "labs/ckad/14-pick-the-right-serviceaccount/manifests/10-accounts.yaml"
+            },
+            {
+              "kind": "ServiceAccount",
+              "name": "cm-editor",
+              "namespace": "robots",
+              "file": "labs/ckad/14-pick-the-right-serviceaccount/manifests/10-accounts.yaml"
+            },
+            {
+              "kind": "Role",
+              "name": "cme",
+              "namespace": "robots",
+              "file": "labs/ckad/14-pick-the-right-serviceaccount/manifests/10-accounts.yaml"
+            },
+            {
+              "kind": "RoleBinding",
+              "name": "cme",
+              "namespace": "robots",
+              "file": "labs/ckad/14-pick-the-right-serviceaccount/manifests/10-accounts.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "lister",
+              "namespace": "robots",
+              "file": "labs/ckad/14-pick-the-right-serviceaccount/manifests/20-lister.yaml"
+            }
+          ],
+          "checks": [
+            "uses cm-reader",
+            "the app gets its list",
+            "user name saved"
+          ]
+        },
+        {
+          "id": "ckad-15",
+          "title": "Set a security context",
+          "exam": "ckad",
+          "topic": "Application environment, configuration and security",
+          "goal": "Run a container as a normal user with almost no privileges",
+          "points": 4,
+          "minutes": 4,
+          "clusters": [
+            "ckad"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 15,
+          "folder": "labs/ckad/15-set-a-security-context",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "secure",
+              "namespace": null,
+              "file": "labs/ckad/15-set-a-security-context/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Pod",
+              "name": "edge",
+              "namespace": "secure",
+              "file": "labs/ckad/15-set-a-security-context/manifests/10-edge.yaml"
+            }
+          ],
+          "checks": [
+            "user and group",
+            "volume belongs to group 2000",
+            "capabilities",
+            "no privilege escalation"
+          ]
+        },
+        {
+          "id": "ckad-16",
+          "title": "Use a custom resource",
+          "exam": "ckad",
+          "topic": "Application environment, configuration and security",
+          "goal": "Query and change custom resources with kubectl",
+          "points": 5,
+          "minutes": 5,
+          "clusters": [
+            "ckad"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 16,
+          "folder": "labs/ckad/16-use-a-custom-resource",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "crd",
+              "namespace": null,
+              "file": "labs/ckad/16-use-a-custom-resource/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "CustomResourceDefinition",
+              "name": "playlists.media.lab.example",
+              "namespace": null,
+              "file": "labs/ckad/16-use-a-custom-resource/manifests/10-crd.yaml"
+            }
+          ],
+          "checks": [
+            "ana's objects",
+            "shuffle is off",
+            "evening"
+          ]
+        },
+        {
+          "id": "ckad-17",
+          "title": "Open a path through NetworkPolicies",
+          "exam": "ckad",
+          "topic": "Services and networking",
+          "goal": "Open a path through policies by changing labels only",
+          "points": 6,
+          "minutes": 6,
+          "clusters": [
+            "ckad"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 17,
+          "folder": "labs/ckad/17-open-a-path-through-networkpolicies",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "chat",
+              "namespace": null,
+              "file": "labs/ckad/17-open-a-path-through-networkpolicies/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Pod",
+              "name": "db",
+              "namespace": "chat",
+              "file": "labs/ckad/17-open-a-path-through-networkpolicies/manifests/10-chat.yaml"
+            },
+            {
+              "kind": "Pod",
+              "name": "api",
+              "namespace": "chat",
+              "file": "labs/ckad/17-open-a-path-through-networkpolicies/manifests/10-chat.yaml"
+            },
+            {
+              "kind": "Pod",
+              "name": "web",
+              "namespace": "chat",
+              "file": "labs/ckad/17-open-a-path-through-networkpolicies/manifests/10-chat.yaml"
+            },
+            {
+              "kind": "Service",
+              "name": "db",
+              "namespace": "chat",
+              "file": "labs/ckad/17-open-a-path-through-networkpolicies/manifests/10-chat.yaml"
+            },
+            {
+              "kind": "Service",
+              "name": "api",
+              "namespace": "chat",
+              "file": "labs/ckad/17-open-a-path-through-networkpolicies/manifests/10-chat.yaml"
+            },
+            {
+              "kind": "NetworkPolicy",
+              "name": "default-deny",
+              "namespace": "chat",
+              "file": "labs/ckad/17-open-a-path-through-networkpolicies/manifests/20-policies.yaml"
+            },
+            {
+              "kind": "NetworkPolicy",
+              "name": "db-in",
+              "namespace": "chat",
+              "file": "labs/ckad/17-open-a-path-through-networkpolicies/manifests/20-policies.yaml"
+            },
+            {
+              "kind": "NetworkPolicy",
+              "name": "api-in",
+              "namespace": "chat",
+              "file": "labs/ckad/17-open-a-path-through-networkpolicies/manifests/20-policies.yaml"
+            }
+          ],
+          "checks": [
+            "web reaches api",
+            "api reaches db",
+            "web can't reach db",
+            "policies are unchanged"
+          ]
+        },
+        {
+          "id": "ckad-18",
+          "title": "Publish two apps with one Ingress",
+          "exam": "ckad",
+          "topic": "Services and networking",
+          "goal": "Send two paths of one host to two apps",
+          "points": 8,
+          "minutes": 8,
+          "clusters": [
+            "ckad"
+          ],
+          "addons": [
+            "traefik"
+          ],
+          "ready": [
+            "traefik",
+            "store"
+          ],
+          "uses_labs": [],
+          "number": 18,
+          "folder": "labs/ckad/18-publish-two-apps-with-one-ingress",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "store",
+              "namespace": null,
+              "file": "labs/ckad/18-publish-two-apps-with-one-ingress/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "ConfigMap",
+              "name": "cart",
+              "namespace": "store",
+              "file": "labs/ckad/18-publish-two-apps-with-one-ingress/manifests/10-apps.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "cart",
+              "namespace": "store",
+              "file": "labs/ckad/18-publish-two-apps-with-one-ingress/manifests/10-apps.yaml"
+            },
+            {
+              "kind": "ConfigMap",
+              "name": "catalog",
+              "namespace": "store",
+              "file": "labs/ckad/18-publish-two-apps-with-one-ingress/manifests/10-apps.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "catalog",
+              "namespace": "store",
+              "file": "labs/ckad/18-publish-two-apps-with-one-ingress/manifests/10-apps.yaml"
+            }
+          ],
+          "checks": [
+            "/cart reaches cart",
+            "/anything reaches catalog",
+            "Services are ClusterIP on port 80",
+            "the rule names the host"
+          ]
+        },
+        {
+          "id": "ckad-19",
+          "title": "Fix access to a Service",
+          "exam": "ckad",
+          "topic": "Services and networking",
+          "goal": "Trace a broken Service through its port name and a wrong probe",
+          "points": 6,
+          "minutes": 5,
+          "clusters": [
+            "ckad"
+          ],
+          "addons": [],
+          "ready": [],
+          "uses_labs": [],
+          "number": 19,
+          "folder": "labs/ckad/19-fix-access-to-a-service",
+          "objects": [
+            {
+              "kind": "Namespace",
+              "name": "front",
+              "namespace": null,
+              "file": "labs/ckad/19-fix-access-to-a-service/manifests/00-namespaces.yaml"
+            },
+            {
+              "kind": "Deployment",
+              "name": "site",
+              "namespace": "front",
+              "file": "labs/ckad/19-fix-access-to-a-service/manifests/10-site.yaml"
+            },
+            {
+              "kind": "Service",
+              "name": "site",
+              "namespace": "front",
+              "file": "labs/ckad/19-fix-access-to-a-service/manifests/10-site.yaml"
+            },
+            {
+              "kind": "Pod",
+              "name": "client",
+              "namespace": "front",
+              "file": "labs/ckad/19-fix-access-to-a-service/manifests/10-site.yaml"
+            }
+          ],
+          "checks": [
+            "client gets the page",
+            "both Pods are ready",
+            "a readiness probe is still there"
+          ]
+        }
+      ]
+    }
+  ]
+}

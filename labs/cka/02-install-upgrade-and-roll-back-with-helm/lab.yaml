@@ -1,0 +1,11 @@
+id: cka-02
+title: Install, upgrade and roll back with Helm
+exam: cka
+topic: Cluster architecture
+goal: Follow a Helm release through an install, an upgrade and a rollback
+points: 5
+minutes: 6
+clusters: [cka]
+addons: []
+ready: []
+uses_labs: []

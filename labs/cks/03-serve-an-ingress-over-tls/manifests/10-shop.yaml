@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: shop
+  name: shop
+  namespace: shopfront
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: shop
+  template:
+    metadata:
+      labels:
+        app: shop
+    spec:
+      containers:
+      - image: nginx:1.28-alpine
+        name: nginx
+---
+apiVersion: v1
+kind: Service
+metadata: {name: shop, namespace: shopfront}
+spec: {selector: {app: shop}, ports: [{port: 80}]}

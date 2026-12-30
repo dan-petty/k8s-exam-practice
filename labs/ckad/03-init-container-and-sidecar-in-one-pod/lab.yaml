@@ -1,0 +1,11 @@
+id: ckad-03
+title: Init container and sidecar in one Pod
+exam: ckad
+topic: Application design and build
+goal: Share a volume between an init container, a sidecar and a web server
+points: 5
+minutes: 7
+clusters: [ckad]
+addons: []
+ready: []
+uses_labs: []

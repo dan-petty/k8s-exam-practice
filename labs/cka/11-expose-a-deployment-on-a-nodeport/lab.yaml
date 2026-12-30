@@ -1,0 +1,11 @@
+id: cka-11
+title: Expose a Deployment on a NodePort
+exam: cka
+topic: Services and networking
+goal: Reach Pods from outside through a named port and a node port
+points: 3
+minutes: 4
+clusters: [cka]
+addons: []
+ready: [web]
+uses_labs: []

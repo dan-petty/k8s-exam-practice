@@ -1,0 +1,11 @@
+id: cks-06
+title: Tighten ServiceAccount tokens
+exam: cks
+topic: Cluster hardening
+goal: Take the automatic API token away and mount a short-lived one
+points: 5
+minutes: 5
+clusters: [cks]
+addons: []
+ready: []
+uses_labs: []

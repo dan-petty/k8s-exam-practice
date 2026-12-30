@@ -1,0 +1,11 @@
+id: cka-09
+title: Move an Ingress to the Gateway API
+exam: cka
+topic: Services and networking
+goal: Move traffic from an Ingress to a Gateway and an HTTPRoute with no gap
+points: 7
+minutes: 9
+clusters: [cka]
+addons: [traefik]
+ready: [traefik, legacy]
+uses_labs: []

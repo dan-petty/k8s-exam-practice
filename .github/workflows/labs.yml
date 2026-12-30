@@ -1,0 +1,57 @@
+name: Labs
+
+# Runs the labs for real: builds the clusters of an exam, checks that an untouched lab scores 0, works
+# through each answer and requires a full score (tests/run-answers.sh). It runs for a change of a lab,
+# and each week, because the labs use images and charts of other projects. It is no required check: a
+# registry that doesn't answer must not hold a pull request. It needs a runner of a public repository.
+on:
+  pull_request:
+    paths:
+      - lab
+      - labs/**
+      - lib/**
+      - tests/run-answers.sh
+      - tools/install-tools.sh
+      - .github/workflows/labs.yml
+  schedule:
+    - cron: "23 7 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  answers:
+    name: Answers (${{ matrix.exam }})
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    permissions:
+      contents: read # Check out the repository.
+    strategy:
+      fail-fast: false
+      matrix:
+        exam: [cka, cks, ckad]
+
+    steps:
+      - name: Check out the repository
+        timeout-minutes: 2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install the tools
+        timeout-minutes: 5
+        run: |
+          tools/install-tools.sh "$RUNNER_TEMP/bin"
+          echo "$RUNNER_TEMP/bin" >>"$GITHUB_PATH"
+          sudo sysctl fs.inotify.max_user_instances=1024 fs.inotify.max_user_watches=1048576
+
+      - name: Run the labs and their answers
+        timeout-minutes: 40
+        env:
+          EXAM: ${{ matrix.exam }}
+        run: tests/run-answers.sh "$EXAM"

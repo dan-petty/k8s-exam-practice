@@ -1,0 +1,62 @@
+---
+# The settings of the role lab_vm that a play, group_vars or host_vars can replace
+# (meta/argument_specs.yml).
+
+# present: the virtual machine runs and is ready for a lab. absent: nothing of it is left.
+lab_vm_state: present
+
+# The release of this repository that the virtual machine gets.
+lab_vm_version: v0.1.0 # x-release-please-version
+lab_vm_repository: https://github.com/dan-petty/k8s-exam-practice.git
+
+# The size. The largest set (cka) runs six nodes. The unit can use lab_vm_memory_mb and 1 GiB more, and
+# it never swaps. The host gets the memory back when the virtual machine stops.
+lab_vm_memory_mb: 10240
+lab_vm_cpus: 4
+lab_vm_disk_gb: 40
+
+# The cloud image of Debian. The role checks the download against the published SHA-512 sum.
+lab_vm_image_url: https://cloud.debian.org/images/cloud/trixie/latest/debian-13-generic-amd64.qcow2
+lab_vm_image_checksum: sha512:https://cloud.debian.org/images/cloud/trixie/latest/SHA512SUMS
+
+# The packages of the virtual machine, by their Debian names.
+lab_vm_packages:
+  - bash-completion
+  - ca-certificates
+  - curl
+  - docker-cli
+  - docker.io
+  - git
+  - jq
+  - openssl
+  - tmux
+  - vim
+
+# The address and the port on the host that lead to SSH in the virtual machine. The address is a loopback
+# address of its own, so that the firewall of the unit can allow this one and refuse the others.
+lab_vm_ssh_address: 127.0.0.2
+lab_vm_ssh_port: 2222
+
+# The DNS server that the virtual machine asks. It must be a public one, because the firewall of the
+# unit refuses each private address.
+lab_vm_dns_server: 9.9.9.9
+
+# What the virtual machine can't reach: the host itself, and each private, shared and link-local network.
+lab_vm_denied_networks:
+  - localhost
+  - link-local
+  - multicast
+  - 10.0.0.0/8
+  - 100.64.0.0/10
+  - 172.16.0.0/12
+  - 192.168.0.0/16
+  - fc00::/7
+
+# The folder of the role on the host. It holds the image, the disk and the SSH key.
+lab_vm_directory: /var/lib/exam-lab
+
+# kvm uses the virtualization of the CPU. tcg needs none and is far too slow for a lab: it is for a test.
+lab_vm_accelerator: kvm
+
+# How long the first start can take: it installs the packages and the tools.
+lab_vm_ready_timeout: 900

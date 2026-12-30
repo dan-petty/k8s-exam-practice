@@ -1,0 +1,11 @@
+id: cks-01
+title: Keep Pods away from node metadata
+exam: cks
+topic: Cluster setup
+goal: Block one address for every Pod in a namespace and keep DNS working
+points: 5
+minutes: 5
+clusters: [cks]
+addons: []
+ready: [apps]
+uses_labs: []

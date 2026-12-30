@@ -1,0 +1,62 @@
+# {{ ansible_managed }}
+[Unit]
+Description=Disposable virtual machine for the Kubernetes practice labs
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=exam-lab
+Group=exam-lab
+{% if lab_vm_accelerator == 'kvm' %}
+SupplementaryGroups=kvm
+{% endif %}
+ExecStart=/usr/bin/qemu-system-x86_64 \
+  -name exam-lab -nodefaults -display none -monitor none \
+  -machine q35,accel={{ lab_vm_accelerator }} -cpu {{ 'host' if lab_vm_accelerator == 'kvm' else 'max' }} \
+  -smp {{ lab_vm_cpus }} -m {{ lab_vm_memory_mb }} \
+  -drive if=virtio,format=qcow2,discard=unmap,file={{ lab_vm_directory }}/disk.qcow2 \
+  -drive if=virtio,format=raw,readonly=on,file={{ lab_vm_directory }}/seed.img \
+  -netdev user,id=net0,ipv6=off,hostfwd=tcp:{{ lab_vm_ssh_address }}:{{ lab_vm_ssh_port }}-:22 \
+  -device virtio-net-pci,netdev=net0 -device virtio-rng-pci \
+  -serial file:{{ lab_vm_directory }}/console.log
+Restart=no
+
+# The host comes first: a limit on memory and CPU time, and the smallest share when the host is busy.
+MemoryMax={{ lab_vm_memory_mb + 1024 }}M
+MemorySwapMax=0
+CPUQuota={{ lab_vm_cpus * 100 }}%
+CPUWeight=10
+IOWeight=10
+OOMScoreAdjust=900
+
+# The virtual machine reaches the internet, and nothing on the host or in a private network. The one
+# loopback address that it can use is the end of its own SSH port.
+IPAddressDeny={{ lab_vm_denied_networks | join(' ') }}
+IPAddressAllow={{ lab_vm_ssh_address }}
+BindReadOnlyPaths={{ lab_vm_directory }}/resolv.conf:/etc/resolv.conf
+RestrictAddressFamilies=AF_INET AF_UNIX
+
+# QEMU runs with no rights on the host, and writes to its own folder only.
+CapabilityBoundingSet=
+NoNewPrivileges=yes
+{% if lab_vm_accelerator == 'kvm' %}
+DevicePolicy=closed
+DeviceAllow=char-misc rw
+{% else %}
+PrivateDevices=yes
+{% endif %}
+LockPersonality=yes
+PrivateTmp=yes
+ProtectClock=yes
+ProtectControlGroups=yes
+ProtectHome=yes
+ProtectKernelLogs=yes
+ProtectKernelModules=yes
+ProtectKernelTunables=yes
+ProtectSystem=strict
+ReadWritePaths={{ lab_vm_directory }}
+RestrictNamespaces=yes
+RestrictRealtime=yes
+RestrictSUIDSGID=yes
+SystemCallArchitectures=native
+UMask=0077

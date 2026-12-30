@@ -1,0 +1,11 @@
+id: ckad-14
+title: Pick the right ServiceAccount
+exam: ckad
+topic: Application environment, configuration and security
+goal: Choose the ServiceAccount with just enough rights
+points: 5
+minutes: 5
+clusters: [ckad]
+addons: []
+ready: [robots]
+uses_labs: []

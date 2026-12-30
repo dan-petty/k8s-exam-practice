@@ -1,0 +1,11 @@
+id: cka-15
+title: Repair a control plane
+exam: cka
+topic: Troubleshooting
+goal: Repair static Pods when the API server doesn't answer
+points: 9
+minutes: 9
+clusters: [cka-fix]
+addons: []
+ready: []
+uses_labs: []

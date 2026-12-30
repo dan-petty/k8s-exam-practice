@@ -1,0 +1,11 @@
+id: cks-04
+title: Verify the platform binaries
+exam: cks
+topic: Cluster setup
+goal: Find a changed binary by its checksum
+points: 2
+minutes: 2
+clusters: [cks]
+addons: []
+ready: []
+uses_labs: []

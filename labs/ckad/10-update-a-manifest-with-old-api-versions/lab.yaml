@@ -1,0 +1,11 @@
+id: ckad-10
+title: Update a manifest with old API versions
+exam: ckad
+topic: Application observability and maintenance
+goal: Bring a manifest up to the API versions of today
+points: 4
+minutes: 4
+clusters: [ckad]
+addons: []
+ready: [legacy]
+uses_labs: []

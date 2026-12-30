@@ -1,0 +1,11 @@
+id: cka-01
+title: RBAC for a deploy bot
+exam: cka
+topic: Cluster architecture
+goal: Give a ServiceAccount rights in one namespace and read rights on nodes, and nothing more
+points: 6
+minutes: 5
+clusters: [cka]
+addons: []
+ready: []
+uses_labs: []

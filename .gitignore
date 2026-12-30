@@ -1,0 +1,7 @@
+# The folders that the tools of a repository write: the files of agents and the Python environment.
+# The repository owns this file after the first copy: add its own entries below.
+.data/
+.venv/
+# The caches of ansible-lint and ansible-galaxy, and the archive of the collection.
+.ansible/
+dan_petty-k8s_exam_practice-*.tar.gz

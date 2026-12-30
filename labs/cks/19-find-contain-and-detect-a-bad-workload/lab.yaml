@@ -1,0 +1,11 @@
+id: cks-19
+title: Find, contain and detect a bad workload
+exam: cks
+topic: Monitoring, logging and runtime security
+goal: Find a Pod that steals a file, cut it off and write a rule that detects it
+points: 8
+minutes: 8
+clusters: [cks]
+addons: []
+ready: [intake]
+uses_labs: []

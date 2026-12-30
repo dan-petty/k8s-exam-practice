@@ -1,0 +1,11 @@
+id: cks-10
+title: Enforce the restricted Pod security standard
+exam: cks
+topic: Minimize microservice vulnerabilities
+goal: Enforce the restricted Pod security standard and make an app fit it
+points: 5
+minutes: 5
+clusters: [cks]
+addons: []
+ready: [payments]
+uses_labs: []

@@ -1,0 +1,11 @@
+id: cks-17
+title: Fix a manifest with static analysis
+exam: cks
+topic: Supply chain security
+goal: Score a risky manifest and make it safe
+points: 4
+minutes: 4
+clusters: [cks]
+addons: []
+ready: []
+uses_labs: []

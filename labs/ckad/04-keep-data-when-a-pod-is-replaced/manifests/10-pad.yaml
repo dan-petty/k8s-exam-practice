@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: pad
+  name: pad
+  namespace: notes
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: pad
+  template:
+    metadata:
+      labels:
+        app: pad
+    spec:
+      containers:
+      - image: nginx:1.28-alpine
+        name: nginx

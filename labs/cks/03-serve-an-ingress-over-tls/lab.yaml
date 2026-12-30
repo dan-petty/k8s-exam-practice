@@ -1,0 +1,11 @@
+id: cks-03
+title: Serve an Ingress over TLS
+exam: cks
+topic: Cluster setup
+goal: Serve an app over HTTPS with your own certificate
+points: 3
+minutes: 4
+clusters: [cks]
+addons: [traefik]
+ready: [traefik, shopfront]
+uses_labs: []

@@ -1,0 +1,24 @@
+# yamllint settings of the job Workflows of CI, which runs `yamllint --strict` on each tracked YAML file.
+# The files of labs/ are short on purpose, as a person types them in an exam, so they are not linted.
+# tests/test-labs.sh parses each of them.
+extends: default
+
+ignore: |
+  .ansible/
+  labs/
+
+rules:
+  braces:
+    max-spaces-inside: 1
+  comments:
+    min-spaces-from-content: 1
+  comments-indentation: false
+  document-start: disable
+  line-length:
+    max: 120
+  octal-values:
+    forbid-implicit-octal: true
+    forbid-explicit-octal: true
+  # The key `on` of a GitHub Actions workflow is no boolean.
+  truthy:
+    check-keys: false

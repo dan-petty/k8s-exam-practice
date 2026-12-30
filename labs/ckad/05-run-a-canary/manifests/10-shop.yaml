@@ -1,0 +1,31 @@
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: v1, namespace: shop}
+data: {index.html: "shop v1\n"}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata: {name: v2, namespace: shop}
+data: {index.html: "shop v2\n"}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: shop, namespace: shop}
+spec:
+  replicas: 5
+  selector: {matchLabels: {app: shop, track: stable}}
+  template:
+    metadata: {labels: {app: shop, track: stable}}
+    spec:
+      containers: [{name: web, image: "nginx:1.28-alpine", volumeMounts: [{name: p, mountPath: /usr/share/nginx/html}]}]
+      volumes: [{name: p, configMap: {name: v1}}]
+---
+apiVersion: v1
+kind: Service
+metadata: {name: shop, namespace: shop}
+spec: {selector: {app: shop, track: stable}, ports: [{port: 80}]}
+---
+apiVersion: v1
+kind: Pod
+metadata: {name: client, namespace: shop}
+spec: {containers: [{name: c, image: "busybox:1.37", command: [sleep, "86400"]}]}

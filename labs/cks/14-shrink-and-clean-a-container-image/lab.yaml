@@ -1,0 +1,11 @@
+id: cks-14
+title: Shrink and clean a container image
+exam: cks
+topic: Supply chain security
+goal: Build a small image with no shell, no root user and no secret in its history
+points: 5
+minutes: 7
+clusters: [cks]
+addons: []
+ready: []
+uses_labs: []

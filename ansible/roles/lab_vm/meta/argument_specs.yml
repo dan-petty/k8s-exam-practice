@@ -1,0 +1,89 @@
+---
+argument_specs:
+  main:
+    short_description: Run a disposable virtual machine for the Kubernetes practice labs, or remove it.
+    description:
+      - Install QEMU, download the cloud image, make a disk and an SSH key, and start the virtual machine as a systemd
+        unit with a memory limit, no rights on the host and no way to a private network.
+      - Wait until the virtual machine holds Docker, kind, kubectl, Helm and a clone of this repository.
+      - With lab_vm_state absent, stop the unit and delete each file of the role. The packages stay.
+      - The play gathers the platform facts (ansible_facts.architecture).
+    options:
+      lab_vm_state:
+        type: str
+        default: present
+        choices: [present, absent]
+        description: Whether the virtual machine exists.
+      lab_vm_version:
+        type: str
+        default: v0.1.0 # x-release-please-version
+        description: >-
+          The release tag of this repository that the virtual machine clones. The default is the tag of
+          the collection.
+      lab_vm_repository:
+        type: str
+        default: https://github.com/dan-petty/k8s-exam-practice.git
+        description: The public git repository that the virtual machine clones.
+      lab_vm_memory_mb:
+        type: int
+        default: 10240
+        description: The memory of the virtual machine in MiB. The unit can use 1 GiB more.
+      lab_vm_cpus:
+        type: int
+        default: 4
+        description: The virtual CPUs. The unit can use as much CPU time as this many cores.
+      lab_vm_disk_gb:
+        type: int
+        default: 40
+        description: The size of the disk in GiB. The file grows with its use.
+      lab_vm_image_url:
+        type: str
+        default: https://cloud.debian.org/images/cloud/trixie/latest/debian-13-generic-amd64.qcow2
+        description: The cloud image, as qcow2.
+      lab_vm_image_checksum:
+        type: str
+        default: sha512:https://cloud.debian.org/images/cloud/trixie/latest/SHA512SUMS
+        description: The checksum of the image, in the form of the option checksum of ansible.builtin.get_url.
+      lab_vm_packages:
+        type: list
+        elements: str
+        default: [bash-completion, ca-certificates, curl, docker-cli, docker.io, git, jq, openssl, tmux, vim]
+        description: The packages of the virtual machine.
+      lab_vm_ssh_address:
+        type: str
+        default: 127.0.0.2
+        description: The loopback address of the host that leads to SSH in the virtual machine. Not 127.0.0.1.
+      lab_vm_ssh_port:
+        type: int
+        default: 2222
+        description: The port on lab_vm_ssh_address.
+      lab_vm_dns_server:
+        type: str
+        default: 9.9.9.9
+        description: The public DNS server that the virtual machine asks.
+      lab_vm_denied_networks:
+        type: list
+        elements: str
+        default:
+          - localhost
+          - link-local
+          - multicast
+          - 10.0.0.0/8
+          - 100.64.0.0/10
+          - 172.16.0.0/12
+          - 192.168.0.0/16
+          - fc00::/7
+        description: The networks that the unit can't reach, in the form of IPAddressDeny of systemd.
+      lab_vm_directory:
+        type: str
+        default: /var/lib/exam-lab
+        description: The folder of the role on the host. The state absent deletes it.
+      lab_vm_accelerator:
+        type: str
+        default: kvm
+        choices: [kvm, tcg]
+        description: The accelerator of QEMU. tcg is for a test on a host with no KVM.
+      lab_vm_ready_timeout:
+        type: int
+        default: 900
+        description: The seconds that the first start can take.

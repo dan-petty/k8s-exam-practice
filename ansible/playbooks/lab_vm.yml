@@ -1,0 +1,13 @@
+---
+# Runs the disposable virtual machine of the practice labs on the hosts of target_hosts, or removes it
+# with -e lab_vm_state=absent.
+- name: Virtual machine for the practice labs
+  hosts: "{{ target_hosts }}"
+  become: true
+  gather_facts: true
+  gather_subset:
+    - "!all"
+    - "!min"
+    - platform
+  roles:
+    - role: dan_petty.k8s_exam_practice.lab_vm

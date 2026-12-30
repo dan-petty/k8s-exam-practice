@@ -1,0 +1,11 @@
+id: ckad-07
+title: Clean up Helm releases
+exam: ckad
+topic: Application deployment
+goal: Remove failed and old Helm releases, and upgrade the one that stays
+points: 5
+minutes: 5
+clusters: [ckad]
+addons: []
+ready: []
+uses_labs: []

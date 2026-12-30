@@ -1,0 +1,11 @@
+id: cks-05
+title: Cut an over-wide role down
+exam: cks
+topic: Cluster hardening
+goal: Cut a cluster-wide role down to what the app needs
+points: 5
+minutes: 5
+clusters: [cks]
+addons: []
+ready: []
+uses_labs: []

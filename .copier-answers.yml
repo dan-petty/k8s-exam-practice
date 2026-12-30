@@ -1,0 +1,14 @@
+# Copier writes this file. Change an answer with `copier update --data <question>=<answer>`, not here.
+_commit: v0.29.0
+_src_path: https://github.com/dan-petty/github-workflows.git
+code_owner: '@dan-petty'
+extra_labels: {}
+release_flow: true
+release_type: simple
+scope_descriptions:
+    ansible: The virtual machine that runs the labs
+    cka: Labs for administrators
+    ckad: Labs for application developers
+    cks: Labs for security specialists
+    labs: The command lab, the scoring and what all labs share
+scopes: ansible,cka,ckad,cks,labs

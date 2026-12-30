@@ -1,0 +1,9 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: batch, namespace: limits}
+spec:
+  replicas: 4
+  selector: {matchLabels: {app: batch}}
+  template:
+    metadata: {labels: {app: batch}}
+    spec: {containers: [{name: c, image: "nginx:1.28-alpine", resources: {requests: {cpu: 200m, memory: 400Mi}, limits: {memory: 400Mi}}}]}

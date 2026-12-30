@@ -1,0 +1,4 @@
+apiVersion: v1
+kind: Pod
+metadata: {name: edge, namespace: secure, labels: {run: edge}}
+spec: {containers: [{name: edge, image: "busybox:1.37", command: [sleep, "86400"]}]}

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata: {name: archive-pv}
+spec:
+  capacity: {storage: 1Gi}
+  accessModes: [ReadWriteOnce]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  local: {path: /mnt/archive}
+  nodeAffinity: {required: {nodeSelectorTerms: [{matchExpressions: [{key: kubernetes.io/hostname, operator: In, values: [cka-worker]}]}]}}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: {name: old-claim, namespace: storage}
+spec: {accessModes: [ReadWriteOnce], storageClassName: manual, volumeName: archive-pv, resources: {requests: {storage: 1Gi}}}

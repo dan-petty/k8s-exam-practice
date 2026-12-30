@@ -1,0 +1,11 @@
+id: ckad-09
+title: Add the three probes
+exam: ckad
+topic: Application observability and maintenance
+goal: Tell Kubernetes when an app has started, is ready and is alive
+points: 5
+minutes: 5
+clusters: [ckad]
+addons: []
+ready: [probes]
+uses_labs: []

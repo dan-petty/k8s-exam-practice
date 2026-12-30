@@ -1,0 +1,37 @@
+#cloud-config
+hostname: exam-lab
+groups: [docker]
+users:
+  - name: lab
+    shell: /bin/bash
+    groups: [docker]
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    ssh_authorized_keys:
+      - {{ lab_vm_public_key.content | b64decode | trim }}
+package_update: true
+packages: {{ lab_vm_packages | to_json }}
+write_files:
+  - path: /etc/sysctl.d/90-exam-lab.conf
+    content: |
+      fs.inotify.max_user_instances = 1024
+      fs.inotify.max_user_watches = 1048576
+  - path: /etc/profile.d/exam-lab.sh
+    content: |
+      export KUBECONFIG="$HOME/exam-lab/kubeconfig"
+      if [ -n "${BASH_VERSION:-}" ] && command -v kubectl >/dev/null; then
+        eval "$(kubectl completion bash)"
+        alias k=kubectl
+        complete -o default -F __start_kubectl k
+      fi
+  # The last step writes the file that the role waits for. A step that fails stops the script before it.
+  - path: /usr/local/sbin/exam-lab-install
+    permissions: "0755"
+    content: |
+      #!/bin/bash
+      set -euxo pipefail
+      sysctl --system
+      sudo -u lab git clone --quiet --depth 1 --branch {{ lab_vm_version | quote }} {{ lab_vm_repository | quote }} /home/lab/k8s-exam-practice
+      /home/lab/k8s-exam-practice/tools/install-tools.sh /usr/local/bin
+      touch /var/lib/exam-lab-ready
+runcmd:
+  - /usr/local/sbin/exam-lab-install

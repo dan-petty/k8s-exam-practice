@@ -1,0 +1,11 @@
+id: ckad-02
+title: A CronJob with limits
+exam: ckad
+topic: Application design and build
+goal: Run a Job on a schedule, with limits on time, retries and history
+points: 5
+minutes: 5
+clusters: [ckad]
+addons: []
+ready: []
+uses_labs: []

@@ -1,0 +1,11 @@
+id: ckad-11
+title: Debug an app that won't start
+exam: ckad
+topic: Application observability and maintenance
+goal: Read a crash log and fix the cause, then the probe
+points: 6
+minutes: 7
+clusters: [ckad]
+addons: []
+ready: []
+uses_labs: []
