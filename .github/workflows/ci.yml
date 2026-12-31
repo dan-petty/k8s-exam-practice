@@ -23,7 +23,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: dan-petty/github-workflows/.github/workflows/changes.yml@357f4f52d47d7670773bfbe886056331dd4d3557 # v0.31.0
+    uses: dan-petty/github-workflows/.github/workflows/changes.yml@a7085990d401a22fd6f9baf534144a973404b691 # v0.32.0
     with:
       filters: |
         ansible:
@@ -38,7 +38,7 @@ jobs:
       !cancelled() && fromJSON(needs.changes.outputs.changes).ansible
     permissions:
       contents: read
-    uses: dan-petty/github-workflows/.github/workflows/ansible.yml@357f4f52d47d7670773bfbe886056331dd4d3557 # v0.31.0
+    uses: dan-petty/github-workflows/.github/workflows/ansible.yml@a7085990d401a22fd6f9baf534144a973404b691 # v0.32.0
     with:
       lint-directory: ansible
       collection-directory: ansible
@@ -48,7 +48,7 @@ jobs:
     name: Workflows
     permissions:
       contents: read
-    uses: dan-petty/github-workflows/.github/workflows/lint.yml@357f4f52d47d7670773bfbe886056331dd4d3557 # v0.31.0
+    uses: dan-petty/github-workflows/.github/workflows/lint.yml@a7085990d401a22fd6f9baf534144a973404b691 # v0.32.0
 
   # The tests that need no cluster.
   repository-checks:
@@ -56,7 +56,7 @@ jobs:
     permissions:
       contents: read
     # yamllint disable-line rule:line-length
-    uses: dan-petty/github-workflows/.github/workflows/k8s-validate.yml@357f4f52d47d7670773bfbe886056331dd4d3557 # v0.31.0
+    uses: dan-petty/github-workflows/.github/workflows/k8s-validate.yml@a7085990d401a22fd6f9baf534144a973404b691 # v0.32.0
     with:
       check-targets: |
         tests/test-labs.sh 2
