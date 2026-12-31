@@ -131,10 +131,11 @@ commands from the repository root:
 | Repository checks | `tests/test-labs.sh` |
 | Labs | `tests/run-answers.sh EXAM [N...]` |
 
-`Labs` (`.github/workflows/labs.yml`) is the test that matters most, and it isn't a required check
-because it depends on other people's registries. It builds the clusters, checks that untouched labs
-score 0, runs the commands of each answer and expects 100 of 100. It runs when a lab changes and once
-a week.
+`Labs` (`.github/workflows/labs.yml`) is the test that matters most. It builds the clusters, checks
+that untouched labs score 0, runs the commands of each answer and expects 100 of 100. It runs when a
+lab or a lab tool changes and once a week. `Labs gate` reports its result on each pull request, and it
+passes when no lab changed. The labs depend on other people's registries, so an outage there can hold
+back a change of a lab.
 
 When a check fails for a temporary cause, such as a registry that didn't answer, `Rerun transient`
 (`.github/workflows/rerun-transient.yml`) runs its failed jobs again, one time. It leaves a failed

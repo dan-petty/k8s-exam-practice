@@ -37,4 +37,6 @@ jobs:
       pull-requests: write # Write the comment on the pull request.
     with:
       run-id: ${{ github.event.workflow_run.id }}
-      gate-jobs: CI gate
+      gate-jobs: |
+        CI gate
+        Labs gate
