@@ -18,5 +18,14 @@
         "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n[A-Z]+_VERSION=(?<currentValue>\\S+)"
       ]
     }
+  ],
+  "packageRules": [
+    {
+      "description": "An update of a lab tool merges only after the workflow Labs passes too. Labs is no required check, so GitHub's own automerge wouldn't wait for it. Renovate's does.",
+      "matchFileNames": [
+        "tools/install-tools.sh"
+      ],
+      "platformAutomerge": false
+    }
   ]
 }
