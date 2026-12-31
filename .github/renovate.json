@@ -21,7 +21,7 @@
   ],
   "packageRules": [
     {
-      "description": "An update of a lab tool merges only after the workflow Labs passes too. Labs is no required check, so GitHub's own automerge wouldn't wait for it. Renovate's does.",
+      "description": "An update of a lab tool merges only after every check passes, the labs included. GitHub's own automerge waits only for the checks that the ruleset requires. Renovate's waits for all of them.",
       "matchFileNames": [
         "tools/install-tools.sh"
       ],

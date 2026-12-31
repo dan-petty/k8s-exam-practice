@@ -1,19 +1,12 @@
 name: Labs
 
 # Runs the labs for real: builds the clusters of an exam, checks that an untouched lab scores 0, works
-# through each answer and requires a full score (tests/run-answers.sh). It runs for a change of a lab,
-# and each week, because the labs use images and charts of other projects. It is no required check: a
-# registry that doesn't answer must not hold a pull request. Renovate still waits for it before it
-# merges an update of a lab tool (.github/renovate.json). It needs a runner of a public repository.
+# through each answer and requires a full score (tests/run-answers.sh). It runs for a change of a lab
+# or of a tool that the labs use, and each week, because the labs use images and charts of other
+# projects. The job Labs gate reports on each pull request, also when no lab changed, so the ruleset
+# main can require it. The answers need a runner of a public repository.
 on:
   pull_request:
-    paths:
-      - lab
-      - labs/**
-      - lib/**
-      - tests/run-answers.sh
-      - tools/install-tools.sh
-      - .github/workflows/labs.yml
   schedule:
     - cron: "23 7 * * 1"
   workflow_dispatch:
@@ -25,9 +18,29 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
+  # Each event other than a pull request reports the filter as true.
+  changes:
+    name: Changes
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: dan-petty/github-workflows/.github/workflows/changes.yml@faec858561a28bc76a1945dff5a8e3e78204a1ae # v0.30.0
+    with:
+      filters: |
+        labs:
+          - .github/workflows/labs.yml
+          - lab
+          - labs/**
+          - lib/**
+          - tests/run-answers.sh
+          - tools/install-tools.sh
+
   answers:
     name: Answers (${{ matrix.exam }})
-    if: ${{ !github.event.repository.private }}
+    needs: changes
+    if: >-
+      !cancelled() && fromJSON(needs.changes.outputs.changes).labs &&
+      !github.event.repository.private
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     permissions:
@@ -56,3 +69,27 @@ jobs:
         env:
           EXAM: ${{ matrix.exam }}
         run: tests/run-answers.sh "$EXAM"
+
+  # The one check of this workflow for the ruleset main. It always reports, and it fails when a needed
+  # job failed or was cancelled. Skipped answers pass: the change touches no lab.
+  gate:
+    name: Labs gate
+    needs:
+      - changes
+      - answers
+    if: always()
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    permissions: {}
+
+    steps:
+      - name: Report the result of the labs
+        timeout-minutes: 2
+        env:
+          NEEDS: ${{ toJSON(needs) }}
+        run: |
+          jq -r 'to_entries[] | "\(.key): \(.value.result)"' <<<"$NEEDS"
+          if jq -e 'any(.[]; .result == "failure" or .result == "cancelled")' <<<"$NEEDS" >/dev/null; then
+            echo "::error::A lab scored too low, or a job was cancelled."
+            exit 1
+          fi
