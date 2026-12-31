@@ -3,7 +3,8 @@ name: Labs
 # Runs the labs for real: builds the clusters of an exam, checks that an untouched lab scores 0, works
 # through each answer and requires a full score (tests/run-answers.sh). It runs for a change of a lab,
 # and each week, because the labs use images and charts of other projects. It is no required check: a
-# registry that doesn't answer must not hold a pull request. It needs a runner of a public repository.
+# registry that doesn't answer must not hold a pull request. Renovate still waits for it before it
+# merges an update of a lab tool (.github/renovate.json). It needs a runner of a public repository.
 on:
   pull_request:
     paths:

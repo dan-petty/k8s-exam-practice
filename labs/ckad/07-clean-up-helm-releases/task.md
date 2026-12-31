@@ -9,5 +9,5 @@ In namespace `tools`:
 ## A quick look at the result
 
 ```bash
-helm -n tools list -a
+helm -n tools list -a   # Helm 4: without -a
 ```
