@@ -136,6 +136,14 @@ because it depends on other people's registries. It builds the clusters, checks 
 score 0, runs the commands of each answer and expects 100 of 100. It runs when a lab changes and once
 a week.
 
+When a check fails for a temporary cause, such as a registry that didn't answer, `Rerun transient`
+(`.github/workflows/rerun-transient.yml`) runs its failed jobs again, one time. It leaves a failed
+test as it is.
+
+CodeQL scans each pull request too, and a pull request can merge only after its scan has reported.
+It comes from the CodeQL default setup in the settings of the repository, so it has no workflow file
+here, and `Rerun transient` doesn't cover it.
+
 Run `pre-commit install` once in each clone to get the hooks of `.pre-commit-config.yaml`.
 
 ## Releases
