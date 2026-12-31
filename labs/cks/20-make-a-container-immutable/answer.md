@@ -14,6 +14,6 @@ spec:
       volumes:
       - {name: cache, emptyDir: {}}
       - {name: run, emptyDir: {}}'
-kubectl -n runtime rollout status deploy cachebox --timeout=60s
+kubectl -n runtime rollout status deploy cachebox --timeout=180s
 ```
 Set the flag first and read the crash log: nginx names each folder that it can't write to, and you add an `emptyDir` for each.

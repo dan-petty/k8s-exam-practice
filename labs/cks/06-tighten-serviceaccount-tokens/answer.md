@@ -25,6 +25,6 @@ spec:
       sources:
       - serviceAccountToken: {path: token, audience: vault, expirationSeconds: 600}
 Y
-kubectl -n vault wait pod client --for=condition=Ready --timeout=60s
+kubectl -n vault wait pod client --for=condition=Ready --timeout=180s
 ```
 600 seconds is the shortest lifetime allowed. The kubelet replaces the token before it runs out.
