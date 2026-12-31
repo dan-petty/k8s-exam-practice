@@ -136,6 +136,10 @@ because it depends on other people's registries. It builds the clusters, checks 
 score 0, runs the commands of each answer and expects 100 of 100. It runs when a lab changes and once
 a week.
 
+When a check fails for a temporary cause, such as a registry that didn't answer, `Rerun transient`
+(`.github/workflows/rerun-transient.yml`) runs its failed jobs again, one time. It leaves a failed
+test as it is.
+
 Run `pre-commit install` once in each clone to get the hooks of `.pre-commit-config.yaml`.
 
 ## Releases
