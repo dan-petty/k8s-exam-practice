@@ -1,10 +1,12 @@
 namespace: dan_petty
 name: k8s_exam_practice
-version: 0.0.0
+version: 0.1.0
 readme: README.md
 authors:
   - dan-petty (https://github.com/dan-petty)
-description: A disposable virtual machine that runs Kubernetes practice labs away from the host and its network.
+description: >-
+  A disposable virtual machine that runs Kubernetes practice labs away from the
+  host and its network.
 license:
   - MIT
 tags:
