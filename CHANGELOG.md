@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/dan-petty/k8s-exam-practice/compare/v0.1.0...v0.1.1) (2027-01-02)
+
+
+### Bug Fixes
+
+* **labs:** give no scanner the Docker socket or a moving tag ([#18](https://github.com/dan-petty/k8s-exam-practice/issues/18)) ([099fbac](https://github.com/dan-petty/k8s-exam-practice/commit/099fbaca95b073fc23be31af89758a9e56d4bc05))
+
 ## 0.1.0 (2026-12-31)
 
 

@@ -6,7 +6,7 @@
 lab_vm_state: present
 
 # The release of this repository that the virtual machine gets.
-lab_vm_version: v0.1.0 # x-release-please-version
+lab_vm_version: v0.1.1 # x-release-please-version
 lab_vm_repository: https://github.com/dan-petty/k8s-exam-practice.git
 
 # The size. The largest set (cka) runs six nodes. The unit can use lab_vm_memory_mb and 1 GiB more, and
