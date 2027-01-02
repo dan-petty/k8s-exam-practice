@@ -22,6 +22,6 @@ cat > ~/exam-lab/cks/falco-rule.yaml <<'Y'
   priority: WARNING
   tags: [filesystem]
 Y
-docker run --rm -v ~/exam-lab/cks:/w falcosecurity/falco:latest falco -V /w/falco-rule.yaml
+docker run --rm -v ~/exam-lab/cks:/w falcosecurity/falco:0.45.2 falco -V /w/falco-rule.yaml
 ```
 `ps` and the Deployment show a program named `kworkerd`, a name that looks like a kernel thread, sending the file to an outside address. Contain first and investigate after: a deleted Pod takes its evidence along. In the exam, put your rule in `/etc/falco/falco_rules.local.yaml`, restart Falco and read its log.

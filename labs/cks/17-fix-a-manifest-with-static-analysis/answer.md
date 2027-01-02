@@ -2,7 +2,7 @@
 
 ```bash
 cd ~/exam-lab/cks
-docker run --rm -i kubesec/kubesec:v2 scan /dev/stdin < worker.yaml || true
+docker run --rm -i kubesec/kubesec:v2.15.0 scan /dev/stdin < worker.yaml || true
 cat > worker-fixed.yaml <<'Y'
 apiVersion: v1
 kind: Pod
@@ -28,6 +28,6 @@ spec:
       capabilities: {drop: [ALL]}
       seccompProfile: {type: RuntimeDefault}
 Y
-docker run --rm -i kubesec/kubesec:v2 scan /dev/stdin < worker-fixed.yaml
+docker run --rm -i kubesec/kubesec:v2.15.0 scan /dev/stdin < worker-fixed.yaml
 ```
 Take the dangerous settings out first: `privileged`, `SYS_ADMIN`, `hostPID` and the Docker socket. Then add the limits and the security settings that the scan lists as advice.
