@@ -8,5 +8,5 @@ One Deployment in namespace `intake` reads the container's password file and tri
 ## A quick look at the result
 
 ```bash
-docker run --rm -v ~/exam-lab/cks:/w falcosecurity/falco:latest falco -V /w/falco-rule.yaml
+docker run --rm -v ~/exam-lab/cks:/w falcosecurity/falco:0.45.2 falco -V /w/falco-rule.yaml
 ```

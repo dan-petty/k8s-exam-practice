@@ -31,6 +31,14 @@ check "a wrong exam is refused" fails "$root/lab" up cke
 check "a wrong number is refused" fails "$root/lab" task cka 99
 check "a number is a number" fails "$root/lab" check cka fourteen
 
+# A container that has the Docker socket controls the whole computer, and a moving tag can hold another
+# program tomorrow. So no command hands the socket over, and each scanner has one full version in all
+# files. The manifest of cks 17 names the socket, because the task is to take it out.
+scanners() { (cd "$root" && grep -rnoE '(\.com/(r/)?)?(aquasec(urity)?/trivy|kubesec/kubesec|falcosecurity/falco)[a-z-]*(:[a-z0-9_.-]*[a-z0-9])?' labs) | grep -v '\.com/'; }
+check "no command of a lab gives an image the Docker socket" fails grep -rnE -- '(-[a-z]*v|--volume|--mount)[ =]*[^ ]*/(docker|podman|containerd)\.sock' "$root/labs"
+check "each scanner has a full version" fails grep -vE ':v?[0-9]+\.[0-9]+\.[0-9]+$' < <(scanners)
+check "each scanner has the same version in all files" test -z "$(scanners | cut -d: -f3- | sort -u | cut -d: -f1 | uniq -d)"
+
 # The labs must never use the kubeconfig of the user. A stand-in for kubectl writes down which one it gets.
 mkdir "$work/bin"
 # shellcheck disable=SC2016 # The stand-in expands it.
